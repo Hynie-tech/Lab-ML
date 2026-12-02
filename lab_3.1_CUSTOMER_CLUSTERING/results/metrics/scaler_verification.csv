@@ -1,0 +1,10 @@
+Tập dữ liệu,Phương pháp,Đặc trưng,Min,Max,Mean,Std,Median,IQR,Hậu kiểm,Đạt chuẩn
+Train,standard,Age,-2.2978,2.4277,0.0,1.0,-0.1038,1.5189,"Mean ≈ 0, Std ≈ 1",True
+Train,standard,Income,-2.2971,5.1214,0.0,1.0,-0.0151,1.5298,"Mean ≈ 0, Std ≈ 1",True
+Train,standard,Total_Spending,-1.0033,3.2045,0.0,1.0,-0.3476,1.6278,"Mean ≈ 0, Std ≈ 1",True
+Holdout Test,standard,Age,-2.129,2.1746,-0.0539,0.9339,-0.1882,1.3501,Dùng tham số Mean/Std của Train,True
+Holdout Test,standard,Income,-2.3304,2.3187,-0.0046,0.9637,-0.0672,1.5017,Dùng tham số Mean/Std của Train,True
+Holdout Test,standard,Total_Spending,-1.0016,3.2062,0.0032,1.0254,-0.3885,1.6433,Dùng tham số Mean/Std của Train,True
+Holdout Test,minmax,Age,0.0357,0.9464,0.4748,0.1976,0.4464,0.2857,"Ngoài [0, 1]: 0 mẫu",True
+Holdout Test,minmax,Income,-0.0045,0.6222,0.309,0.1299,0.3006,0.2024,"Ngoài [0, 1]: 1 mẫu",True
+Holdout Test,minmax,Total_Spending,0.0004,1.0004,0.2392,0.2437,0.1461,0.3905,"Ngoài [0, 1]: 2 mẫu",True

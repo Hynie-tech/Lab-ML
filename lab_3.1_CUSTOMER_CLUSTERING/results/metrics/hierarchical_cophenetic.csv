@@ -1,0 +1,4 @@
+Linkage,Cophenetic_Correlation,K2_Silhouette,K2_Balance_Ratio,K2_Cluster_Sizes
+ward,0.6137,0.3948,0.7045,"{0: 1049, 1: 739}"
+complete,0.5958,0.5701,0.0045,"{0: 1780, 1: 8}"
+average,0.694,0.5701,0.0045,"{0: 1780, 1: 8}"

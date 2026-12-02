@@ -1,0 +1,5 @@
+Thuật toán,Số cụm K,n_valid_samples,Điểm nhiễu,Tỷ lệ nhiễu (%),Silhouette Score,Silhouette âm (%),Davies-Bouldin,Calinski-Harabasz,Dunn Index,Độ cân bằng cụm
+K-Means (K=2),2,1788,0,0.0,0.4119,1.68,0.9892,1495.38,0.0161,0.7444
+K-Medoids (K=2),2,1788,0,0.0,0.408,2.8,0.9918,1486.32,0.0106,0.8079
+Hierarchical Ward (K=2),2,1788,0,0.0,0.3948,5.03,1.0195,1387.73,0.02,0.7045
+"DBSCAN (eps=0.5, ms=4)",3,1764,24,1.34,0.361,14.8,0.5499,19.07,0.0579,0.0023

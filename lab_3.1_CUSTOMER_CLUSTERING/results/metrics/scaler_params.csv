@@ -1,0 +1,4 @@
+Phương pháp,Đặc trưng,Tham số tâm,Hệ số chia,Cận Min Train,Cận Max Train,Công thức
+standard,Age,45.2299,11.8506,18.0,74.0,Z = (x - Mean_Train) / Std_Train
+standard,Income,51975.5587,21560.9848,2447.0,162397.0,Z = (x - Mean_Train) / Std_Train
+standard,Total_Spending,605.599,598.65,5.0,2524.0,Z = (x - Mean_Train) / Std_Train

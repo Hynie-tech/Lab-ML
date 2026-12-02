@@ -1,0 +1,19 @@
+Model,n_estimators,max_depth,min_samples_split,Validation_RMSE_BRL,min_samples_leaf,learning_rate
+Random Forest,10.0,5,10.0,63.25378912812542,,
+Random Forest,10.0,5,20.0,63.261515425301454,,
+Random Forest,10.0,8,10.0,61.92212778430601,,
+Random Forest,10.0,8,20.0,62.27416133234004,,
+Random Forest,20.0,5,10.0,63.18851213357987,,
+Random Forest,20.0,5,20.0,63.1985973218187,,
+Random Forest,20.0,8,10.0,62.21100258393827,,
+Random Forest,20.0,8,20.0,62.291002848026444,,
+Decision Tree,,3,,62.40851071940482,10.0,
+Decision Tree,,3,,62.40851071940482,30.0,
+Decision Tree,,5,,61.166376345852456,10.0,
+Decision Tree,,5,,61.166376345852456,30.0,
+Decision Tree,,8,,59.22882234473204,10.0,
+Decision Tree,,8,,59.38574760402723,30.0,
+Gradient Boosting,15.0,2,,63.18790840414557,,0.1
+Gradient Boosting,15.0,3,,62.80543117528074,,0.1
+Gradient Boosting,30.0,2,,62.40073230725802,,0.1
+Gradient Boosting,30.0,3,,61.263677434114086,,0.1

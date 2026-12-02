@@ -1,0 +1,32 @@
+{
+  "input_rows": 5171,
+  "invalid_label_rows": 0,
+  "empty_text_rows": 0,
+  "conflicting_groups": 0,
+  "conflicting_rows": 0,
+  "duplicate_rows_removed": 277,
+  "retained_rows": 4894,
+  "splits": {
+    "train": {
+      "rows": 3916,
+      "labels": {
+        "ham": 2746,
+        "spam": 1170
+      }
+    },
+    "validation": {
+      "rows": 489,
+      "labels": {
+        "ham": 343,
+        "spam": 146
+      }
+    },
+    "test": {
+      "rows": 489,
+      "labels": {
+        "ham": 343,
+        "spam": 146
+      }
+    }
+  }
+}

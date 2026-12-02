@@ -1,0 +1,11 @@
+Model,Validation_RMSE_BRL,Selected
+Zero Baseline,63.606709202737925,False
+Revenue Mean Baseline,63.399599523727375,False
+Mean Baseline,63.58618827714633,False
+Previous Week Baseline,81.90525284904513,False
+Linear Regression,11211.010567578287,False
+Decision Tree,61.166376345852456,False
+Random Forest,63.110643247578246,False
+Gradient Boosting,62.80543117528074,False
+Two-Stage Hurdle,55.939288302412855,True
+Tuned Model,59.22882234473204,False

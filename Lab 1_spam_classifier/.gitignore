@@ -96,4 +96,12 @@ results/archive/
 !docs/agents/**
 data/processed/
 
-
+# Allow uploading experiment results
+!results/figures/
+!results/figures/*.png
+!results/metrics/
+!results/metrics/*.csv
+!results/metrics/*.json
+!results/saved_models/
+!results/saved_models/*.joblib
+!results/saved_models/*.pkl

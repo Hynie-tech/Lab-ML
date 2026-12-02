@@ -1,0 +1,3 @@
+Metric,K,Total_Cost,Silhouette,Davies_Bouldin,Calinski_Harabasz
+euclidean,2,2057.1048,0.408,0.9918,1486.32
+manhattan,2,2965.3186,0.4033,1.0028,1436.99

@@ -1,0 +1,4 @@
+Scaler,K tối ưu,Silhouette Train,DBI Train,CHI Train,Inertia Train,Cân bằng cụm,Silhouette K=5,DBI K=5,Silhouette Test,Mẫu Test vượt cận Train
+standard,2,0.4119,0.9892,1495.38,2919.54,0.7444,0.3527,0.9416,0.4453,3
+minmax,2,0.4212,0.9962,1463.06,117.38,0.6571,0.383,0.9002,0.4561,3
+robust,2,0.4026,1.0127,1422.45,1232.32,0.7598,0.3528,0.9412,0.4368,3

@@ -1,0 +1,1784 @@
+{
+  "run_metadata": {
+    "started_at": "2026-12-01T21:26:42",
+    "finished_at": "2026-12-01T22:08:50",
+    "total_duration_seconds": 2528.1816,
+    "status": "completed",
+    "error": null,
+    "cli_args": {
+      "fast_mode": false,
+      "skip_eda": false,
+      "skip_tuning": false,
+      "force_reprocess": false
+    },
+    "random_state": 42
+  },
+  "pre_training": {
+    "raw_data": {
+      "file_path": "data/raw/olist_merged_sales_dataset.csv",
+      "n_rows": 110197,
+      "n_cols": 62,
+      "columns": [
+        "order_id",
+        "product_id",
+        "customer_id",
+        "customer_unique_id",
+        "order_purchase_timestamp",
+        "order_item_id",
+        "seller_id",
+        "shipping_limit_date",
+        "price",
+        "freight_value",
+        "order_status",
+        "order_approved_at",
+        "order_delivered_carrier_date",
+        "order_delivered_customer_date",
+        "order_estimated_delivery_date",
+        "product_category_name",
+        "product_name_lenght",
+        "product_description_lenght",
+        "product_photos_qty",
+        "product_weight_g",
+        "product_length_cm",
+        "product_height_cm",
+        "product_width_cm",
+        "product_category_name_english",
+        "category",
+        "customer_zip_code_prefix",
+        "customer_city",
+        "customer_state",
+        "rating",
+        "num_reviews",
+        "popularity_score",
+        "sales",
+        "price_relative_to_cat_avg",
+        "description_length",
+        "description_word_count",
+        "description",
+        "location",
+        "age",
+        "gender",
+        "age_group",
+        "previous_purchases",
+        "purchase_frequency",
+        "recency_days",
+        "avg_order_value",
+        "customer_lifetime_value",
+        "campaigns_run",
+        "campaign_channel",
+        "discount_rate",
+        "discounted_price",
+        "ad_spend",
+        "ad_spend_to_price_ratio",
+        "month",
+        "quarter",
+        "day_of_week",
+        "is_weekend",
+        "season",
+        "is_holiday",
+        "is_peak_shopping_season",
+        "sales_lag_1",
+        "sales_lag_7",
+        "sales_rolling_mean_7",
+        "sales_rolling_std_7"
+      ],
+      "duration_seconds": 1.6111
+    },
+    "sanitization": {
+      "input_rows": 110197,
+      "valid_rows": 110197,
+      "dropped_rows": 0,
+      "duration_seconds": 0.1262
+    },
+    "weekly_panel": {
+      "n_rows": 1198182,
+      "ratio": 1.0,
+      "n_unique_products": 31835,
+      "n_unique_weeks": 98,
+      "date_min": "2016-10-10T00:00:00",
+      "date_max": "2018-08-20T00:00:00",
+      "zero_sales_count": 1152762,
+      "zero_sales_ratio": 0.9620925702439196,
+      "target_stats_brl": {
+        "count": 1198182,
+        "mean": 6.618885661777592,
+        "std": 66.71798221350213,
+        "min": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p95": 0.0,
+        "max": 11496.0,
+        "sum": 7930629.659999999
+      },
+      "n_cols": 17,
+      "columns": [
+        "product_id",
+        "order_purchase_timestamp",
+        "category",
+        "price",
+        "sales",
+        "last_week_sales",
+        "sales_lag_2_weeks",
+        "sales_lag_4_weeks",
+        "sales_mean_4_weeks",
+        "sales_std_4_weeks",
+        "last_week_units",
+        "weeks_since_first_sale",
+        "customer_past_spend",
+        "customer_past_orders",
+        "customer_state_count",
+        "past_review_count",
+        "past_review_rating"
+      ],
+      "duration_seconds": 23.0166
+    },
+    "eda": {
+      "executed": true,
+      "scope": "full_panel",
+      "duration_seconds": 1.055,
+      "figures_saved": [
+        "results/figures/weekly_target_distribution.png",
+        "results/figures/weekly_revenue.png"
+      ]
+    },
+    "temporal_split": {
+      "method": "weekly_temporal_split",
+      "target_ratios": {
+        "train": 0.8,
+        "val": 0.1,
+        "test": 0.1
+      },
+      "total_rows": 1198182,
+      "duration_seconds": 1.1296,
+      "train": {
+        "n_rows": 655066,
+        "ratio": 0.5467166089959622,
+        "n_unique_products": 22411,
+        "n_unique_weeks": 78,
+        "date_min": "2016-10-10T00:00:00",
+        "date_max": "2018-04-02T00:00:00",
+        "zero_sales_count": 624943,
+        "zero_sales_ratio": 0.9540153205936501,
+        "target_stats_brl": {
+          "count": 655066,
+          "mean": 8.035157388721137,
+          "std": 73.35629178727166,
+          "min": 0.0,
+          "p25": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.0,
+          "max": 11496.0,
+          "sum": 5263558.41
+        }
+      },
+      "val": {
+        "n_rows": 249399,
+        "ratio": 0.2081478439836352,
+        "n_unique_products": 26842,
+        "n_unique_weeks": 10,
+        "date_min": "2018-04-09T00:00:00",
+        "date_max": "2018-06-11T00:00:00",
+        "zero_sales_count": 241761,
+        "zero_sales_ratio": 0.9693743759999037,
+        "target_stats_brl": {
+          "count": 249399,
+          "mean": 5.654400137931589,
+          "std": 63.354883116314134,
+          "min": 0.0,
+          "p25": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.0,
+          "max": 5855.900000000001,
+          "sum": 1410201.7400000002
+        }
+      },
+      "test": {
+        "n_rows": 293717,
+        "ratio": 0.24513554702040258,
+        "n_unique_products": 31835,
+        "n_unique_weeks": 10,
+        "date_min": "2018-06-18T00:00:00",
+        "date_max": "2018-08-20T00:00:00",
+        "zero_sales_count": 286058,
+        "zero_sales_ratio": 0.9739238791081211,
+        "target_stats_brl": {
+          "count": 293717,
+          "mean": 4.2791854404069225,
+          "std": 52.32753190180056,
+          "min": 0.0,
+          "p25": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.0,
+          "max": 8251.0,
+          "sum": 1256869.51
+        }
+      },
+      "figures_saved": [
+        "results/figures/eda_temporal_split_distribution.png",
+        "notebooks/results/figures/eda_temporal_split_distribution.png"
+      ]
+    },
+    "preprocessing": {
+      "loaded_from_cache": true,
+      "fingerprint": "176dd6884aa1cf9bdb9f2dd437138542b0bbe7b9e10023d9ad3edbf755f20057",
+      "duration_seconds": 1.699,
+      "pipeline": {
+        "use_log_target": true,
+        "forecast_granularity": "product_week",
+        "default_forecast_week": "2018-08-27 00:00:00",
+        "n_num_cols": 16,
+        "n_cat_cols": 1,
+        "num_cols": [
+          "past_review_count",
+          "past_review_rating",
+          "customer_past_spend",
+          "customer_past_orders",
+          "customer_state_count",
+          "price",
+          "last_week_sales",
+          "sales_lag_2_weeks",
+          "sales_lag_4_weeks",
+          "sales_mean_4_weeks",
+          "sales_std_4_weeks",
+          "last_week_units",
+          "weeks_since_first_sale",
+          "month_sin",
+          "month_cos",
+          "is_peak_shopping_season"
+        ],
+        "cat_cols": [
+          "category"
+        ],
+        "outlier_cols": [],
+        "n_features": 89,
+        "feature_names": [
+          "past_review_count",
+          "past_review_rating",
+          "customer_past_spend",
+          "customer_past_orders",
+          "customer_state_count",
+          "price",
+          "last_week_sales",
+          "sales_lag_2_weeks",
+          "sales_lag_4_weeks",
+          "sales_mean_4_weeks",
+          "sales_std_4_weeks",
+          "last_week_units",
+          "weeks_since_first_sale",
+          "month_sin",
+          "month_cos",
+          "is_peak_shopping_season",
+          "category_agro_industria_e_comercio",
+          "category_alimentos",
+          "category_alimentos_bebidas",
+          "category_artes",
+          "category_artes_e_artesanato",
+          "category_artigos_de_festas",
+          "category_artigos_de_natal",
+          "category_audio",
+          "category_automotivo",
+          "category_bebes",
+          "category_bebidas",
+          "category_beleza_saude",
+          "category_brinquedos",
+          "category_cama_mesa_banho",
+          "category_casa_conforto",
+          "category_casa_conforto_2",
+          "category_casa_construcao",
+          "category_cds_dvds_musicais",
+          "category_cine_foto",
+          "category_climatizacao",
+          "category_consoles_games",
+          "category_construcao_ferramentas_construcao",
+          "category_construcao_ferramentas_ferramentas",
+          "category_construcao_ferramentas_iluminacao",
+          "category_construcao_ferramentas_jardim",
+          "category_construcao_ferramentas_seguranca",
+          "category_cool_stuff",
+          "category_dvds_blu_ray",
+          "category_eletrodomesticos",
+          "category_eletrodomesticos_2",
+          "category_eletronicos",
+          "category_eletroportateis",
+          "category_esporte_lazer",
+          "category_fashion_bolsas_e_acessorios",
+          "category_fashion_calcados",
+          "category_fashion_esporte",
+          "category_fashion_roupa_feminina",
+          "category_fashion_roupa_infanto_juvenil",
+          "category_fashion_roupa_masculina",
+          "category_fashion_underwear_e_moda_praia",
+          "category_ferramentas_jardim",
+          "category_flores",
+          "category_fraldas_higiene",
+          "category_industria_comercio_e_negocios",
+          "category_informatica_acessorios",
+          "category_instrumentos_musicais",
+          "category_la_cuisine",
+          "category_livros_importados",
+          "category_livros_interesse_geral",
+          "category_livros_tecnicos",
+          "category_malas_acessorios",
+          "category_market_place",
+          "category_moveis_colchao_e_estofado",
+          "category_moveis_cozinha_area_de_servico_jantar_e_jardim",
+          "category_moveis_decoracao",
+          "category_moveis_escritorio",
+          "category_moveis_quarto",
+          "category_moveis_sala",
+          "category_musica",
+          "category_other",
+          "category_papelaria",
+          "category_pc_gamer",
+          "category_pcs",
+          "category_perfumaria",
+          "category_pet_shop",
+          "category_portateis_casa_forno_e_cafe",
+          "category_relogios_presentes",
+          "category_seguros_e_servicos",
+          "category_sinalizacao_e_seguranca",
+          "category_tablets_impressao_imagem",
+          "category_telefonia",
+          "category_telefonia_fixa",
+          "category_utilidades_domesticas"
+        ],
+        "imputer": {
+          "num_medians": {
+            "past_review_count": 1.0,
+            "past_review_rating": 4.5,
+            "customer_past_spend": 0.0,
+            "customer_past_orders": 0.0,
+            "customer_state_count": 1.0,
+            "price": 79.0,
+            "last_week_sales": 0.0,
+            "sales_lag_2_weeks": 0.0,
+            "sales_lag_4_weeks": 0.0,
+            "sales_mean_4_weeks": 0.0,
+            "sales_std_4_weeks": 0.0,
+            "last_week_units": 0.0,
+            "weeks_since_first_sale": 18.0,
+            "month_sin": 0.49999999999999994,
+            "month_cos": 0.5000000000000001,
+            "is_peak_shopping_season": 0.0
+          },
+          "cat_modes": {
+            "category": "moveis_decoracao"
+          }
+        },
+        "scaler_stats": {
+          "past_review_count": {
+            "mean": 2.3119090290138704,
+            "std": 5.915964624900251
+          },
+          "past_review_rating": {
+            "mean": 3.8273427936613484,
+            "std": 1.571387020670391
+          },
+          "customer_past_spend": {
+            "mean": 2.9635501581291055,
+            "std": 35.267900442777886
+          },
+          "customer_past_orders": {
+            "mean": 0.02388925910239883,
+            "std": 0.18665637240240862
+          },
+          "customer_state_count": {
+            "mean": 1.0587849163290417,
+            "std": 0.3071615519921192
+          },
+          "price": {
+            "mean": 141.99683588423642,
+            "std": 250.51704269800098
+          },
+          "last_week_sales": {
+            "mean": 13.336411949330298,
+            "std": 98.51233435029285
+          },
+          "sales_lag_2_weeks": {
+            "mean": 13.033023466337744,
+            "std": 97.35905313048542
+          },
+          "sales_lag_4_weeks": {
+            "mean": 12.369685069901353,
+            "std": 94.7741249475085
+          },
+          "sales_mean_4_weeks": {
+            "mean": 18.99088191495208,
+            "std": 97.59085814735701
+          },
+          "sales_std_4_weeks": {
+            "mean": 15.380692866088769,
+            "std": 67.12017848016735
+          },
+          "last_week_units": {
+            "mean": 0.11245889727141999,
+            "std": 0.5457031652473897
+          },
+          "weeks_since_first_sale": {
+            "mean": 20.85493217477323,
+            "std": 15.210074026570616
+          },
+          "month_sin": {
+            "mean": 0.13163979868794126,
+            "std": 0.7220229008071456
+          },
+          "month_cos": {
+            "mean": 0.23095187267798442,
+            "std": 0.6387606176166194
+          },
+          "is_peak_shopping_season": {
+            "mean": 0.18630336485178592,
+            "std": 0.3893512823873684
+          }
+        }
+      },
+      "matrices_shape": {
+        "X_train": [
+          655066,
+          89
+        ],
+        "X_val": [
+          249399,
+          89
+        ],
+        "X_test": [
+          293717,
+          89
+        ]
+      },
+      "target_log_stats": {
+        "train": {
+          "count": 655066,
+          "mean": 0.2116515188390729,
+          "std": 0.9876978137106938,
+          "min": 0.0,
+          "p25": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.0,
+          "max": 9.34984141075374,
+          "sum": 138645.71383983613
+        },
+        "val": {
+          "count": 249399,
+          "mean": 0.1414690229705186,
+          "std": 0.8160794141434761,
+          "min": 0.0,
+          "p25": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.0,
+          "max": 8.675375732356866,
+          "sum": 35282.23285982437
+        },
+        "test": {
+          "count": 293717,
+          "mean": 0.1192415523062586,
+          "std": 0.7454333301901518,
+          "min": 0.0,
+          "p25": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.0,
+          "max": 9.018210874191142,
+          "sum": 35023.27101873736
+        }
+      },
+      "target_brl_stats": {
+        "train": {
+          "count": 655066,
+          "mean": 8.035157388721137,
+          "std": 73.35629178727167,
+          "min": 0.0,
+          "p25": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.0,
+          "max": 11495.999999999998,
+          "sum": 5263558.41
+        },
+        "val": {
+          "count": 249399,
+          "mean": 5.654400137931589,
+          "std": 63.35488311631413,
+          "min": 0.0,
+          "p25": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.0,
+          "max": 5855.899999999996,
+          "sum": 1410201.7400000002
+        },
+        "test": {
+          "count": 293717,
+          "mean": 4.279185440406922,
+          "std": 52.32753190180056,
+          "min": 0.0,
+          "p25": 0.0,
+          "median": 0.0,
+          "p75": 0.0,
+          "p95": 0.0,
+          "max": 8251.0,
+          "sum": 1256869.5099999998
+        }
+      }
+    }
+  },
+  "training": {
+    "sampling": {
+      "fast_mode": false,
+      "train_rows_available": 655066,
+      "train_rows_used": 655066,
+      "sampling_applied": false,
+      "sampling_seed": null,
+      "duration_seconds": 341.431
+    },
+    "models": [
+      {
+        "name": "Zero Baseline",
+        "role": "baseline",
+        "class_name": "ZeroRegressorFromScratch",
+        "fit_time_seconds": 0.0,
+        "hyperparameters": {}
+      },
+      {
+        "name": "Revenue Mean Baseline",
+        "role": "baseline",
+        "class_name": "RevenueMeanRegressorFromScratch",
+        "fit_time_seconds": 0.0,
+        "hyperparameters": {}
+      },
+      {
+        "name": "Mean Baseline",
+        "role": "baseline",
+        "class_name": "MeanRegressorFromScratch",
+        "fit_time_seconds": 0.0,
+        "hyperparameters": {}
+      },
+      {
+        "name": "Previous Week Baseline",
+        "role": "baseline",
+        "class_name": "PreviousWeekRegressorFromScratch",
+        "fit_time_seconds": 0.0,
+        "hyperparameters": {
+          "column_index": 6,
+          "mean": 13.336411949330298,
+          "std": 98.51233435029285
+        }
+      },
+      {
+        "name": "Linear Regression",
+        "role": "model",
+        "class_name": "LinearRegressionFromScratch",
+        "fit_time_seconds": 0.9574544429779053,
+        "hyperparameters": {
+          "fit_intercept": true,
+          "solver": "normal_equation",
+          "learning_rate": 0.01,
+          "n_iterations": 1000,
+          "alpha_ridge": 1e-05,
+          "clip_predictions": true,
+          "random_state": 42
+        }
+      },
+      {
+        "name": "Decision Tree",
+        "role": "model",
+        "class_name": "DecisionTreeRegressorFromScratch",
+        "fit_time_seconds": 23.538491249084473,
+        "hyperparameters": {
+          "max_depth": 5,
+          "min_samples_split": 20,
+          "min_samples_leaf": 10,
+          "max_features": null,
+          "n_quantiles": 16,
+          "random_state": 42
+        }
+      },
+      {
+        "name": "Random Forest",
+        "role": "model",
+        "class_name": "RandomForestRegressorFromScratch",
+        "fit_time_seconds": 65.85515403747559,
+        "hyperparameters": {
+          "n_estimators": 15,
+          "max_depth": 6,
+          "min_samples_split": 20,
+          "min_samples_leaf": 10,
+          "max_features": "sqrt",
+          "bootstrap": true,
+          "n_quantiles": 16,
+          "random_state": 42
+        }
+      },
+      {
+        "name": "Gradient Boosting",
+        "role": "model",
+        "class_name": "GradientBoostingRegressorFromScratch",
+        "fit_time_seconds": 225.56883597373962,
+        "hyperparameters": {
+          "n_estimators": 15,
+          "learning_rate": 0.1,
+          "max_depth": 3,
+          "min_samples_split": 10,
+          "min_samples_leaf": 5,
+          "max_features": null,
+          "n_quantiles": 16,
+          "random_state": 42
+        }
+      },
+      {
+        "name": "Two-Stage Hurdle",
+        "role": "model",
+        "class_name": "TwoStageHurdleRegressorFromScratch",
+        "fit_time_seconds": 25.470670700073242,
+        "hyperparameters": {
+          "classifier_max_depth": 5,
+          "regressor_max_depth": 6,
+          "min_samples_leaf": 10,
+          "n_quantiles": 16,
+          "random_state": 42
+        }
+      }
+    ],
+    "hyperparameter_tuning": {
+      "executed": true,
+      "scoring": "rmse_brl",
+      "duration_seconds": 2140.6628,
+      "train_rows_used": 655066,
+      "param_grids": {
+        "Random Forest": {
+          "n_estimators": [
+            10,
+            20
+          ],
+          "max_depth": [
+            5,
+            8
+          ],
+          "min_samples_split": [
+            10,
+            20
+          ]
+        },
+        "Decision Tree": {
+          "max_depth": [
+            3,
+            5,
+            8
+          ],
+          "min_samples_leaf": [
+            10,
+            30
+          ]
+        },
+        "Gradient Boosting": {
+          "n_estimators": [
+            15,
+            30
+          ],
+          "max_depth": [
+            2,
+            3
+          ],
+          "learning_rate": [
+            0.1
+          ]
+        }
+      },
+      "trials_count": 18,
+      "tuning_history": [
+        {
+          "Model": "Random Forest",
+          "n_estimators": 10,
+          "max_depth": 5,
+          "min_samples_split": 10,
+          "Validation_RMSE_BRL": 63.25378912812542
+        },
+        {
+          "Model": "Random Forest",
+          "n_estimators": 10,
+          "max_depth": 5,
+          "min_samples_split": 20,
+          "Validation_RMSE_BRL": 63.261515425301454
+        },
+        {
+          "Model": "Random Forest",
+          "n_estimators": 10,
+          "max_depth": 8,
+          "min_samples_split": 10,
+          "Validation_RMSE_BRL": 61.92212778430601
+        },
+        {
+          "Model": "Random Forest",
+          "n_estimators": 10,
+          "max_depth": 8,
+          "min_samples_split": 20,
+          "Validation_RMSE_BRL": 62.27416133234004
+        },
+        {
+          "Model": "Random Forest",
+          "n_estimators": 20,
+          "max_depth": 5,
+          "min_samples_split": 10,
+          "Validation_RMSE_BRL": 63.18851213357987
+        },
+        {
+          "Model": "Random Forest",
+          "n_estimators": 20,
+          "max_depth": 5,
+          "min_samples_split": 20,
+          "Validation_RMSE_BRL": 63.1985973218187
+        },
+        {
+          "Model": "Random Forest",
+          "n_estimators": 20,
+          "max_depth": 8,
+          "min_samples_split": 10,
+          "Validation_RMSE_BRL": 62.21100258393827
+        },
+        {
+          "Model": "Random Forest",
+          "n_estimators": 20,
+          "max_depth": 8,
+          "min_samples_split": 20,
+          "Validation_RMSE_BRL": 62.291002848026444
+        },
+        {
+          "Model": "Decision Tree",
+          "max_depth": 3,
+          "min_samples_leaf": 10,
+          "Validation_RMSE_BRL": 62.40851071940482
+        },
+        {
+          "Model": "Decision Tree",
+          "max_depth": 3,
+          "min_samples_leaf": 30,
+          "Validation_RMSE_BRL": 62.40851071940482
+        },
+        {
+          "Model": "Decision Tree",
+          "max_depth": 5,
+          "min_samples_leaf": 10,
+          "Validation_RMSE_BRL": 61.166376345852456
+        },
+        {
+          "Model": "Decision Tree",
+          "max_depth": 5,
+          "min_samples_leaf": 30,
+          "Validation_RMSE_BRL": 61.166376345852456
+        },
+        {
+          "Model": "Decision Tree",
+          "max_depth": 8,
+          "min_samples_leaf": 10,
+          "Validation_RMSE_BRL": 59.22882234473204
+        },
+        {
+          "Model": "Decision Tree",
+          "max_depth": 8,
+          "min_samples_leaf": 30,
+          "Validation_RMSE_BRL": 59.38574760402723
+        },
+        {
+          "Model": "Gradient Boosting",
+          "n_estimators": 15,
+          "max_depth": 2,
+          "learning_rate": 0.1,
+          "Validation_RMSE_BRL": 63.18790840414557
+        },
+        {
+          "Model": "Gradient Boosting",
+          "n_estimators": 15,
+          "max_depth": 3,
+          "learning_rate": 0.1,
+          "Validation_RMSE_BRL": 62.80543117528074
+        },
+        {
+          "Model": "Gradient Boosting",
+          "n_estimators": 30,
+          "max_depth": 2,
+          "learning_rate": 0.1,
+          "Validation_RMSE_BRL": 62.40073230725802
+        },
+        {
+          "Model": "Gradient Boosting",
+          "n_estimators": 30,
+          "max_depth": 3,
+          "learning_rate": 0.1,
+          "Validation_RMSE_BRL": 61.263677434114086
+        }
+      ],
+      "best_params_per_family": {
+        "Random Forest": {
+          "best_params": {
+            "n_estimators": 10,
+            "max_depth": 8,
+            "min_samples_split": 10
+          },
+          "best_val_rmse_brl": 61.92212778430601
+        },
+        "Decision Tree": {
+          "best_params": {
+            "max_depth": 8,
+            "min_samples_leaf": 10
+          },
+          "best_val_rmse_brl": 59.22882234473204
+        },
+        "Gradient Boosting": {
+          "best_params": {
+            "n_estimators": 30,
+            "max_depth": 3,
+            "learning_rate": 0.1
+          },
+          "best_val_rmse_brl": 61.263677434114086
+        }
+      },
+      "best_model_family": "Decision Tree",
+      "best_params_overall": {
+        "max_depth": 8,
+        "min_samples_leaf": 10,
+        "model_family": "Decision Tree"
+      },
+      "best_val_rmse_brl": 59.22882234473204
+    },
+    "validation_selection": {
+      "selection_metric": "Validation_RMSE_BRL",
+      "selected_model": "Two-Stage Hurdle",
+      "selected_model_class": "TwoStageHurdleRegressorFromScratch",
+      "selected_params": {
+        "selected_model": "Two-Stage Hurdle",
+        "validation_rmse_brl": 55.939288302412855,
+        "training_mode": "full",
+        "skip_tuning": false,
+        "train_rows_available": 655066
+      },
+      "validation_comparison": [
+        {
+          "Model": "Two-Stage Hurdle",
+          "MSE": 3129.2039757804637,
+          "MAE": 9.822334255610668,
+          "RMSE": 55.939288302412855,
+          "R2": 0.2203966703180823,
+          "WAPE": 1.7371134012464378,
+          "Cost_Per_Item_BRL": 55.57310638452773,
+          "Fit Time (s)": 25.47,
+          "Selected": true
+        },
+        {
+          "Model": "Tuned Model",
+          "MSE": 3508.053396343829,
+          "MAE": 5.603593633171671,
+          "RMSE": 59.22882234473204,
+          "R2": 0.12601091854055557,
+          "WAPE": 0.9910146958969014,
+          "Cost_Per_Item_BRL": 52.64057320658502,
+          "Fit Time (s)": 0.0,
+          "Selected": false
+        },
+        {
+          "Model": "Decision Tree",
+          "MSE": 3741.325595282459,
+          "MAE": 5.6748604235139695,
+          "RMSE": 61.166376345852456,
+          "R2": 0.06789397109246842,
+          "WAPE": 1.0036184714705856,
+          "Cost_Per_Item_BRL": 54.309979396721424,
+          "Fit Time (s)": 23.54,
+          "Selected": false
+        },
+        {
+          "Model": "Gradient Boosting",
+          "MSE": 3944.5221851129254,
+          "MAE": 5.774078190901005,
+          "RMSE": 62.80543117528074,
+          "R2": 0.017269997954912686,
+          "WAPE": 1.0211654729149031,
+          "Cost_Per_Item_BRL": 55.962446859017014,
+          "Fit Time (s)": 225.57,
+          "Selected": false
+        },
+        {
+          "Model": "Random Forest",
+          "MSE": 3982.953291123094,
+          "MAE": 5.797061293084949,
+          "RMSE": 63.110643247578246,
+          "R2": 0.007695352632722252,
+          "WAPE": 1.0252301131284187,
+          "Cost_Per_Item_BRL": 56.273185692904065,
+          "Fit Time (s)": 65.86,
+          "Selected": false
+        },
+        {
+          "Model": "Revenue Mean Baseline",
+          "MSE": 4019.509219769012,
+          "MAE": 13.197543000501648,
+          "RMSE": 63.399599523727375,
+          "R2": -0.0014121149253376597,
+          "WAPE": 2.334030609536838,
+          "Cost_Per_Item_BRL": 69.66222899985169,
+          "Fit Time (s)": 0.0,
+          "Selected": false
+        },
+        {
+          "Model": "Mean Baseline",
+          "MSE": 4043.2033396167008,
+          "MAE": 5.875679351999533,
+          "RMSE": 63.58618827714633,
+          "R2": -0.007315218356788833,
+          "WAPE": 1.0391339856872757,
+          "Cost_Per_Item_BRL": 56.92880792021126,
+          "Fit Time (s)": 0.0,
+          "Selected": false
+        },
+        {
+          "Model": "Zero Baseline",
+          "MSE": 4045.8134556016657,
+          "MAE": 5.654400137931589,
+          "RMSE": 63.606709202737925,
+          "R2": -0.00796549719079409,
+          "WAPE": 1.0,
+          "Cost_Per_Item_BRL": 56.54400137931587,
+          "Fit Time (s)": 0.0,
+          "Selected": false
+        },
+        {
+          "Model": "Previous Week Baseline",
+          "MSE": 6708.470444266014,
+          "MAE": 10.886095894530452,
+          "RMSE": 81.90525284904513,
+          "R2": -0.6713342868989878,
+          "WAPE": 1.9252432846948548,
+          "Cost_Per_Item_BRL": 52.47742925994089,
+          "Fit Time (s)": 0.0,
+          "Selected": false
+        },
+        {
+          "Model": "Linear Regression",
+          "MSE": 125686757.94635202,
+          "MAE": 127.17907322948922,
+          "RMSE": 11211.010567578287,
+          "R2": -31312.335835661637,
+          "WAPE": 22.49205399814737,
+          "Cost_Per_Item_BRL": 295.3267746979637,
+          "Fit Time (s)": 0.96,
+          "Selected": false
+        }
+      ]
+    }
+  },
+  "post_training": {
+    "test_evaluation": {
+      "target_scale": "BRL",
+      "n_test_samples": 293717,
+      "model_comparison": [
+        {
+          "Model": "Two-Stage Hurdle",
+          "MSE": 2423.7333023116694,
+          "MAE": 8.442628287868429,
+          "RMSE": 49.23142596260715,
+          "R2": 0.11483480729945916,
+          "WAPE": 1.9729521904209864,
+          "Cost_Per_Item_BRL": 44.7952096791944,
+          "Fit Time (s)": 25.47,
+          "Target_Scale": "BRL"
+        },
+        {
+          "Model": "Tuned Model",
+          "MSE": 2541.223631434969,
+          "MAE": 4.298948792851465,
+          "RMSE": 50.41055079479859,
+          "R2": 0.07192647670067354,
+          "WAPE": 1.00461848469055,
+          "Cost_Per_Item_BRL": 40.61583968615703,
+          "Fit Time (s)": 0.0,
+          "Target_Scale": "BRL"
+        },
+        {
+          "Model": "Decision Tree",
+          "MSE": 2615.333096561101,
+          "MAE": 4.327407737401372,
+          "RMSE": 51.14032749759333,
+          "R2": 0.04486115605803498,
+          "WAPE": 1.0112690365178156,
+          "Cost_Per_Item_BRL": 41.26398881617654,
+          "Fit Time (s)": 23.54,
+          "Target_Scale": "BRL"
+        },
+        {
+          "Model": "Gradient Boosting",
+          "MSE": 2708.224301013461,
+          "MAE": 4.417606446828791,
+          "RMSE": 52.040602427464854,
+          "R2": 0.010936606351663936,
+          "WAPE": 1.0323475129436563,
+          "Cost_Per_Item_BRL": 42.49015807565781,
+          "Fit Time (s)": 225.57,
+          "Target_Scale": "BRL"
+        },
+        {
+          "Model": "Random Forest",
+          "MSE": 2725.3346311256823,
+          "MAE": 4.432159458528213,
+          "RMSE": 52.2047376310396,
+          "R2": 0.004687788201371279,
+          "WAPE": 1.0357483965702465,
+          "Cost_Per_Item_BRL": 42.691583336955574,
+          "Fit Time (s)": 65.86,
+          "Target_Scale": "BRL"
+        },
+        {
+          "Model": "Revenue Mean Baseline",
+          "MSE": 2752.277920210479,
+          "MAE": 11.895463208509526,
+          "RMSE": 52.46215702971504,
+          "R2": -0.005152098741628475,
+          "WAPE": 2.7798428869626988,
+          "Cost_Per_Item_BRL": 56.3488914578003,
+          "Fit Time (s)": 0.0,
+          "Target_Scale": "BRL"
+        },
+        {
+          "Model": "Mean Baseline",
+          "MSE": 2754.520230459338,
+          "MAE": 4.502609446614493,
+          "RMSE": 52.4835234188725,
+          "R2": -0.005971006903526144,
+          "WAPE": 1.0522118074383626,
+          "Cost_Per_Item_BRL": 43.18952969780237,
+          "Fit Time (s)": 0.0,
+          "Target_Scale": "BRL"
+        },
+        {
+          "Model": "Zero Baseline",
+          "MSE": 2756.482022967346,
+          "MAE": 4.279185440406922,
+          "RMSE": 52.50220969604371,
+          "R2": -0.006687467927407376,
+          "WAPE": 1.0,
+          "Cost_Per_Item_BRL": 42.79185440406921,
+          "Fit Time (s)": 0.0,
+          "Target_Scale": "BRL"
+        },
+        {
+          "Model": "Previous Week Baseline",
+          "MSE": 5683.525040303762,
+          "MAE": 9.076488150158145,
+          "RMSE": 75.38915731259875,
+          "R2": -1.0756650629508524,
+          "WAPE": 2.1210784801359375,
+          "Cost_Per_Item_BRL": 42.4532778831324,
+          "Fit Time (s)": 0.0,
+          "Target_Scale": "BRL"
+        },
+        {
+          "Model": "Linear Regression",
+          "MSE": 30378515.854200102,
+          "MAE": 44.376817845818394,
+          "RMSE": 5511.6708768031585,
+          "R2": -11093.45697445043,
+          "WAPE": 10.370389052734872,
+          "Cost_Per_Item_BRL": 120.70106046616633,
+          "Fit Time (s)": 0.96,
+          "Target_Scale": "BRL"
+        }
+      ],
+      "business_subgroup_evaluation": [
+        {
+          "Model": "Tuned Model",
+          "Group": "Toàn bộ sản phẩm-tuần (All Samples)",
+          "Sample_Count": 293717,
+          "RMSE_BRL": 50.41,
+          "MAE_BRL": 4.3,
+          "R2_Score": 0.0719,
+          "Total_Underforecast_BRL": 1175526.74,
+          "Total_Overforecast_BRL": 87147.61,
+          "Total_Bias_BRL": -1088379.13,
+          "Penalty_1_1": 4.3,
+          "Penalty_2_1": 8.3,
+          "Penalty_5_1": 20.31
+        },
+        {
+          "Model": "Tuned Model",
+          "Group": "Tuần có doanh thu (y > 0)",
+          "Sample_Count": 7659,
+          "RMSE_BRL": 311.46,
+          "MAE_BRL": 154.86,
+          "R2_Score": -0.2314,
+          "Total_Underforecast_BRL": 1175526.74,
+          "Total_Overforecast_BRL": 10515.4,
+          "Total_Bias_BRL": -1165011.34,
+          "Penalty_1_1": 154.86,
+          "Penalty_2_1": 308.34,
+          "Penalty_5_1": 768.79
+        },
+        {
+          "Model": "Tuned Model",
+          "Group": "Tuần không có doanh thu (y == 0)",
+          "Sample_Count": 286058,
+          "RMSE_BRL": 3.46,
+          "MAE_BRL": 0.27,
+          "R2_Score": "N/A (Var=0)",
+          "Total_Underforecast_BRL": 0.0,
+          "Total_Overforecast_BRL": 76632.2,
+          "Total_Bias_BRL": 76632.2,
+          "Penalty_1_1": 0.27,
+          "Penalty_2_1": 0.27,
+          "Penalty_5_1": 0.27
+        },
+        {
+          "Model": "Two-Stage Hurdle",
+          "Group": "Toàn bộ sản phẩm-tuần (All Samples)",
+          "Sample_Count": 293717,
+          "RMSE_BRL": 49.23,
+          "MAE_BRL": 8.44,
+          "R2_Score": 0.1148,
+          "Total_Underforecast_BRL": 1024703.46,
+          "Total_Overforecast_BRL": 1455039.99,
+          "Total_Bias_BRL": 430336.53,
+          "Penalty_1_1": 8.44,
+          "Penalty_2_1": 11.93,
+          "Penalty_5_1": 22.4
+        },
+        {
+          "Model": "Two-Stage Hurdle",
+          "Group": "Tuần có doanh thu (y > 0)",
+          "Sample_Count": 7659,
+          "RMSE_BRL": 289.56,
+          "MAE_BRL": 136.25,
+          "R2_Score": -0.0643,
+          "Total_Underforecast_BRL": 1024703.46,
+          "Total_Overforecast_BRL": 18865.61,
+          "Total_Bias_BRL": -1005837.86,
+          "Penalty_1_1": 136.25,
+          "Penalty_2_1": 270.04,
+          "Penalty_5_1": 671.42
+        },
+        {
+          "Model": "Two-Stage Hurdle",
+          "Group": "Tuần không có doanh thu (y == 0)",
+          "Sample_Count": 286058,
+          "RMSE_BRL": 15.61,
+          "MAE_BRL": 5.02,
+          "R2_Score": "N/A (Var=0)",
+          "Total_Underforecast_BRL": 0.0,
+          "Total_Overforecast_BRL": 1436174.38,
+          "Total_Bias_BRL": 1436174.38,
+          "Penalty_1_1": 5.02,
+          "Penalty_2_1": 5.02,
+          "Penalty_5_1": 5.02
+        }
+      ],
+      "artifacts_saved": [
+        "results/metrics/model_comparison.csv",
+        "results/metrics/business_subgroup_evaluation.csv"
+      ],
+      "figures_saved": [
+        "results/figures/model_comparison.png",
+        "results/figures/actual_vs_predicted.png",
+        "results/figures/residuals_plot.png"
+      ],
+      "duration_seconds": 10.6466
+    },
+    "error_analysis": {
+      "selected_model_class": "TwoStageHurdleRegressorFromScratch",
+      "residual_summary": {
+        "n_samples": 293717,
+        "non_finite_count": 0,
+        "mean_error_brl": 1.4651400120040445,
+        "std_error_brl": 49.209619659746345,
+        "over_forecast_rate": 0.9746694947857972,
+        "under_forecast_rate": 0.025330505214202787,
+        "abs_error_stats_brl": {
+          "count": 293717,
+          "mean": 8.442628287868429,
+          "std": 48.50211675694735,
+          "min": 0.05475231990866254,
+          "p25": 0.7637630776309796,
+          "median": 1.6405238702172258,
+          "p75": 4.3552238667144385,
+          "p95": 27.472877575199135,
+          "max": 7922.531892936913,
+          "sum": 2479743.4528278513
+        }
+      },
+      "top_20_worst_predictions": [
+        {
+          "Rank": 1,
+          "Sample_Index": 227704,
+          "Actual_Sales (log)": 9.0182,
+          "Predicted_Sales (log)": 5.7975,
+          "Absolute_Error_BRL": 7922.5319,
+          "Relative_Error (%)": "96.0%",
+          "Actual_Sales (BRL)": 8251.0,
+          "Predicted_Sales (BRL)": 328.47
+        },
+        {
+          "Rank": 2,
+          "Sample_Index": 86202,
+          "Actual_Sales (log)": 8.8764,
+          "Predicted_Sales (log)": 2.8702,
+          "Absolute_Error_BRL": 7143.3602,
+          "Relative_Error (%)": "99.8%",
+          "Actual_Sales (BRL)": 7160.0,
+          "Predicted_Sales (BRL)": 16.64
+        },
+        {
+          "Rank": 3,
+          "Sample_Index": 106746,
+          "Actual_Sales (log)": 8.8019,
+          "Predicted_Sales (log)": 4.8763,
+          "Absolute_Error_BRL": 6515.5619,
+          "Relative_Error (%)": "98.0%",
+          "Actual_Sales (BRL)": 6645.7,
+          "Predicted_Sales (BRL)": 130.14
+        },
+        {
+          "Rank": 4,
+          "Sample_Index": 166054,
+          "Actual_Sales (log)": 8.3089,
+          "Predicted_Sales (log)": 2.8702,
+          "Absolute_Error_BRL": 4042.3602,
+          "Relative_Error (%)": "99.6%",
+          "Actual_Sales (BRL)": 4059.0,
+          "Predicted_Sales (BRL)": 16.64
+        },
+        {
+          "Rank": 5,
+          "Sample_Index": 222379,
+          "Actual_Sales (log)": 8.4384,
+          "Predicted_Sales (log)": 6.8144,
+          "Absolute_Error_BRL": 3710.1592,
+          "Relative_Error (%)": "80.3%",
+          "Actual_Sales (BRL)": 4620.0,
+          "Predicted_Sales (BRL)": 909.84
+        },
+        {
+          "Rank": 6,
+          "Sample_Index": 197143,
+          "Actual_Sales (log)": 8.2715,
+          "Predicted_Sales (log)": 5.7975,
+          "Absolute_Error_BRL": 3581.5319,
+          "Relative_Error (%)": "91.6%",
+          "Actual_Sales (BRL)": 3910.0,
+          "Predicted_Sales (BRL)": 328.47
+        },
+        {
+          "Rank": 7,
+          "Sample_Index": 162139,
+          "Actual_Sales (log)": 7.9967,
+          "Predicted_Sales (log)": 5.1425,
+          "Absolute_Error_BRL": 2799.8642,
+          "Relative_Error (%)": "94.3%",
+          "Actual_Sales (BRL)": 2970.0,
+          "Predicted_Sales (BRL)": 170.14
+        },
+        {
+          "Rank": 8,
+          "Sample_Index": 126966,
+          "Actual_Sales (log)": 7.9305,
+          "Predicted_Sales (log)": 4.6958,
+          "Absolute_Error_BRL": 2671.31,
+          "Relative_Error (%)": "96.1%",
+          "Actual_Sales (BRL)": 2779.8,
+          "Predicted_Sales (BRL)": 108.49
+        },
+        {
+          "Rank": 9,
+          "Sample_Index": 203136,
+          "Actual_Sales (log)": 7.9003,
+          "Predicted_Sales (log)": 3.87,
+          "Absolute_Error_BRL": 2650.0577,
+          "Relative_Error (%)": "98.3%",
+          "Actual_Sales (BRL)": 2697.0,
+          "Predicted_Sales (BRL)": 46.94
+        },
+        {
+          "Rank": 10,
+          "Sample_Index": 99635,
+          "Actual_Sales (log)": 7.9087,
+          "Predicted_Sales (log)": 5.1891,
+          "Absolute_Error_BRL": 2541.5006,
+          "Relative_Error (%)": "93.4%",
+          "Actual_Sales (BRL)": 2719.8,
+          "Predicted_Sales (BRL)": 178.3
+        },
+        {
+          "Rank": 11,
+          "Sample_Index": 27724,
+          "Actual_Sales (log)": 7.8204,
+          "Predicted_Sales (log)": 3.87,
+          "Absolute_Error_BRL": 2443.0577,
+          "Relative_Error (%)": "98.1%",
+          "Actual_Sales (BRL)": 2490.0,
+          "Predicted_Sales (BRL)": 46.94
+        },
+        {
+          "Rank": 12,
+          "Sample_Index": 270420,
+          "Actual_Sales (log)": 7.8164,
+          "Predicted_Sales (log)": 4.2235,
+          "Absolute_Error_BRL": 2412.7301,
+          "Relative_Error (%)": "97.3%",
+          "Actual_Sales (BRL)": 2480.0,
+          "Predicted_Sales (BRL)": 67.27
+        },
+        {
+          "Rank": 13,
+          "Sample_Index": 220672,
+          "Actual_Sales (log)": 7.7626,
+          "Predicted_Sales (log)": 3.8105,
+          "Absolute_Error_BRL": 2305.8251,
+          "Relative_Error (%)": "98.1%",
+          "Actual_Sales (BRL)": 2350.0,
+          "Predicted_Sales (BRL)": 44.17
+        },
+        {
+          "Rank": 14,
+          "Sample_Index": 242714,
+          "Actual_Sales (log)": 7.7227,
+          "Predicted_Sales (log)": 4.6958,
+          "Absolute_Error_BRL": 2149.51,
+          "Relative_Error (%)": "95.2%",
+          "Actual_Sales (BRL)": 2258.0,
+          "Predicted_Sales (BRL)": 108.49
+        },
+        {
+          "Rank": 15,
+          "Sample_Index": 133131,
+          "Actual_Sales (log)": 7.6958,
+          "Predicted_Sales (log)": 4.0817,
+          "Absolute_Error_BRL": 2139.7534,
+          "Relative_Error (%)": "97.4%",
+          "Actual_Sales (BRL)": 2198.0,
+          "Predicted_Sales (BRL)": 58.25
+        },
+        {
+          "Rank": 16,
+          "Sample_Index": 87812,
+          "Actual_Sales (log)": 7.6958,
+          "Predicted_Sales (log)": 4.2235,
+          "Absolute_Error_BRL": 2130.7301,
+          "Relative_Error (%)": "96.9%",
+          "Actual_Sales (BRL)": 2198.0,
+          "Predicted_Sales (BRL)": 67.27
+        },
+        {
+          "Rank": 17,
+          "Sample_Index": 250570,
+          "Actual_Sales (log)": 7.7575,
+          "Predicted_Sales (log)": 5.6237,
+          "Absolute_Error_BRL": 2062.1807,
+          "Relative_Error (%)": "88.2%",
+          "Actual_Sales (BRL)": 2338.08,
+          "Predicted_Sales (BRL)": 275.9
+        },
+        {
+          "Rank": 18,
+          "Sample_Index": 219533,
+          "Actual_Sales (log)": 7.7575,
+          "Predicted_Sales (log)": 5.6237,
+          "Absolute_Error_BRL": 2062.1807,
+          "Relative_Error (%)": "88.2%",
+          "Actual_Sales (BRL)": 2338.08,
+          "Predicted_Sales (BRL)": 275.9
+        },
+        {
+          "Rank": 19,
+          "Sample_Index": 282120,
+          "Actual_Sales (log)": 7.7411,
+          "Predicted_Sales (log)": 5.6237,
+          "Absolute_Error_BRL": 2024.1007,
+          "Relative_Error (%)": "88.0%",
+          "Actual_Sales (BRL)": 2300.0,
+          "Predicted_Sales (BRL)": 275.9
+        },
+        {
+          "Rank": 20,
+          "Sample_Index": 279025,
+          "Actual_Sales (log)": 7.6783,
+          "Predicted_Sales (log)": 4.964,
+          "Absolute_Error_BRL": 2017.833,
+          "Relative_Error (%)": "93.4%",
+          "Actual_Sales (BRL)": 2160.0,
+          "Predicted_Sales (BRL)": 142.17
+        }
+      ],
+      "top_feature_importances": [],
+      "artifacts_saved": [
+        "results/metrics/worst_predictions.csv"
+      ],
+      "duration_seconds": 0.5887
+    },
+    "cold_start_proxy": {
+      "manifest": {
+        "target": "seven_day_revenue_from_first_observed_sale_including_first_sale",
+        "price_source": "first_observed_transaction_not_target_window_median",
+        "split": "temporal_holdout_80_percent_origin_dates_with_label_purge",
+        "cutoff": "2018-04-24T00:00:00",
+        "train_count": 23428,
+        "test_count": 8110,
+        "purged_count": 483,
+        "train_last_label_end": "2018-04-23T23:49:35",
+        "test_first_origin": "2018-04-24T00:52:53",
+        "test_last_origin": "2018-08-22T14:53:45",
+        "test_single_unit_fraction": 0.854747225647349,
+        "dataset_sha256": "029c57ca9fc6a4151d5b54328b393252db34c39a699b4665eae784f9dbf6abe5",
+        "hyperparameters": {
+          "max_depth": 6,
+          "min_samples_split": 20,
+          "min_samples_leaf": 10
+        },
+        "selection": "pre_specified_tree_no_test_selection",
+        "limitations": [
+          "Not listing-date cold start; products without sales are absent.",
+          "Includes the known first transaction in the target.",
+          "Delivered status and product metadata are retrospective snapshots; availability is assumed.",
+          "No causal marketing interpretation."
+        ],
+        "evaluation_sha256": "e7f5098e2131ae8ea5e563dbcfa49cccc8b1234b018a842c2c1bd4b65a99cce1",
+        "manifest_sha256": "5e55d789c39f7ff05e8145bdceadf1f05dccfe14d713fefca007d12e278125b9"
+      },
+      "evaluation": [
+        {
+          "Model": "CategoryMedianColdStartBaseline",
+          "MAE_BRL": 126.65433477188657,
+          "RMSE_BRL": 313.9562465243549,
+          "R2_Score": 0.002164308752191091,
+          "Target_Variance": 98782.32017177103,
+          "Test_Count": 8110
+        },
+        {
+          "Model": "SingleUnitPriceBaseline",
+          "MAE_BRL": 23.014489519112207,
+          "RMSE_BRL": 120.91339819686725,
+          "R2_Score": 0.8519973023705901,
+          "Target_Variance": 98782.32017177103,
+          "Test_Count": 8110
+        },
+        {
+          "Model": "ColdStartProductRegressor",
+          "MAE_BRL": 39.79394435106811,
+          "RMSE_BRL": 135.46824333734332,
+          "R2_Score": 0.8142213614643361,
+          "Target_Variance": 98782.32017177103,
+          "Test_Count": 8110
+        }
+      ]
+    },
+    "persistence": {
+      "saved_artifact_paths": [
+        "results/saved_models/best_sales_model.pkl",
+        "notebooks/results/saved_models/best_sales_model.pkl"
+      ],
+      "metadata": {
+        "target": "next_week_product_revenue_brl",
+        "evaluation": "rolling_origin_one_week_ahead",
+        "forecast_granularity": "product_week",
+        "synthetic_marketing_used": false,
+        "best_params": {
+          "selected_model": "Two-Stage Hurdle",
+          "validation_rmse_brl": 55.939288302412855,
+          "training_mode": "full",
+          "skip_tuning": false,
+          "train_rows_available": 655066
+        },
+        "n_features": 89,
+        "has_cold_start_model": true,
+        "cold_start_evaluation": {
+          "target": "seven_day_revenue_from_first_observed_sale_including_first_sale",
+          "price_source": "first_observed_transaction_not_target_window_median",
+          "split": "temporal_holdout_80_percent_origin_dates_with_label_purge",
+          "cutoff": "2018-04-24T00:00:00",
+          "train_count": 23428,
+          "test_count": 8110,
+          "purged_count": 483,
+          "train_last_label_end": "2018-04-23T23:49:35",
+          "test_first_origin": "2018-04-24T00:52:53",
+          "test_last_origin": "2018-08-22T14:53:45",
+          "test_single_unit_fraction": 0.854747225647349,
+          "dataset_sha256": "029c57ca9fc6a4151d5b54328b393252db34c39a699b4665eae784f9dbf6abe5",
+          "hyperparameters": {
+            "max_depth": 6,
+            "min_samples_split": 20,
+            "min_samples_leaf": 10
+          },
+          "selection": "pre_specified_tree_no_test_selection",
+          "limitations": [
+            "Not listing-date cold start; products without sales are absent.",
+            "Includes the known first transaction in the target.",
+            "Delivered status and product metadata are retrospective snapshots; availability is assumed.",
+            "No causal marketing interpretation."
+          ],
+          "evaluation_sha256": "e7f5098e2131ae8ea5e563dbcfa49cccc8b1234b018a842c2c1bd4b65a99cce1",
+          "manifest_sha256": "5e55d789c39f7ff05e8145bdceadf1f05dccfe14d713fefca007d12e278125b9"
+        },
+        "timestamp": "2026-12-01 22:08:49"
+      }
+    },
+    "scenario_demos": {
+      "test_samples_demo": [
+        {
+          "Index": 217579,
+          "Actual_Sales_BRL": 0.0,
+          "Predicted_Sales_BRL": 0.62,
+          "Absolute_Diff_BRL": 0.62,
+          "Error_Percentage_%": null
+        },
+        {
+          "Index": 182625,
+          "Actual_Sales_BRL": 0.0,
+          "Predicted_Sales_BRL": 4.15,
+          "Absolute_Diff_BRL": 4.15,
+          "Error_Percentage_%": null
+        },
+        {
+          "Index": 85146,
+          "Actual_Sales_BRL": 0.0,
+          "Predicted_Sales_BRL": 2.33,
+          "Absolute_Diff_BRL": 2.33,
+          "Error_Percentage_%": null
+        },
+        {
+          "Index": 118447,
+          "Actual_Sales_BRL": 0.0,
+          "Predicted_Sales_BRL": 2.56,
+          "Absolute_Diff_BRL": 2.56,
+          "Error_Percentage_%": null
+        },
+        {
+          "Index": 197886,
+          "Actual_Sales_BRL": 0.0,
+          "Predicted_Sales_BRL": 8.31,
+          "Absolute_Diff_BRL": 8.31,
+          "Error_Percentage_%": null
+        }
+      ],
+      "new_product_proxy_demo": {
+        "product_spec": {
+          "product_category_name": "informatica_acessorios",
+          "price": 180.0,
+          "freight_value": 22.5,
+          "product_weight_g": 650.0,
+          "ad_spend": 350.0
+        },
+        "weekly_proxy_forecast": {
+          "scenario": "New Product Launch",
+          "interpretation": "Proxy doanh thu 7 ngày kể từ giao dịch đầu (bao gồm giao dịch đầu đã biết); giá phải là giá giao dịch đầu. Chưa kiểm chứng dự báo trước ngày niêm yết.",
+          "category": "informatica_acessorios",
+          "listed_price_BRL": 180.0,
+          "ad_spend_BRL": 350.0,
+          "predicted_sales_BRL": 203.95,
+          "estimated_units_sold": 1,
+          "cold_start_model_used": true,
+          "steady_state_proxy_BRL": 4.36
+        },
+        "cold_start_result": {
+          "scenario": "Cold-Start Launch Week Prediction",
+          "model_engine": "ColdStartProductRegressor",
+          "category": "informatica_acessorios",
+          "listed_price_BRL": 180.0,
+          "predicted_launch_sales_BRL": 203.95,
+          "estimated_launch_units": 1,
+          "interpretation": "Proxy doanh thu 7 ngày kể từ giao dịch đầu (bao gồm giao dịch đầu đã biết); giá phải là giá giao dịch đầu. Chưa kiểm chứng dự báo trước ngày niêm yết."
+        }
+      },
+      "marketing_campaign_demo": {
+        "base_product": {
+          "product_category_name": "informatica_acessorios",
+          "price": 180.0,
+          "freight_value": 22.5,
+          "product_weight_g": 650.0,
+          "ad_spend": 350.0
+        },
+        "ad_spend_levels": [
+          100.0,
+          500.0,
+          1000.0,
+          2000.0,
+          5000.0
+        ],
+        "results": [
+          {
+            "Interpretation": "Mô phỏng cơ sở: Doanh thu hiển thị là dự báo cơ sở (chưa có dữ liệu chiến dịch để ước lượng tác động)",
+            "Ad_Spend_BRL": 100.0,
+            "Baseline_Sales_BRL": 4.36,
+            "Predicted_Sales_BRL": 4.36,
+            "Incremental_Sales_BRL": null,
+            "Sales_Growth_%": null,
+            "ROAS": null,
+            "Marketing_ROI_%": null
+          },
+          {
+            "Interpretation": "Mô phỏng cơ sở: Doanh thu hiển thị là dự báo cơ sở (chưa có dữ liệu chiến dịch để ước lượng tác động)",
+            "Ad_Spend_BRL": 500.0,
+            "Baseline_Sales_BRL": 4.36,
+            "Predicted_Sales_BRL": 4.36,
+            "Incremental_Sales_BRL": null,
+            "Sales_Growth_%": null,
+            "ROAS": null,
+            "Marketing_ROI_%": null
+          },
+          {
+            "Interpretation": "Mô phỏng cơ sở: Doanh thu hiển thị là dự báo cơ sở (chưa có dữ liệu chiến dịch để ước lượng tác động)",
+            "Ad_Spend_BRL": 1000.0,
+            "Baseline_Sales_BRL": 4.36,
+            "Predicted_Sales_BRL": 4.36,
+            "Incremental_Sales_BRL": null,
+            "Sales_Growth_%": null,
+            "ROAS": null,
+            "Marketing_ROI_%": null
+          },
+          {
+            "Interpretation": "Mô phỏng cơ sở: Doanh thu hiển thị là dự báo cơ sở (chưa có dữ liệu chiến dịch để ước lượng tác động)",
+            "Ad_Spend_BRL": 2000.0,
+            "Baseline_Sales_BRL": 4.36,
+            "Predicted_Sales_BRL": 4.36,
+            "Incremental_Sales_BRL": null,
+            "Sales_Growth_%": null,
+            "ROAS": null,
+            "Marketing_ROI_%": null
+          },
+          {
+            "Interpretation": "Mô phỏng cơ sở: Doanh thu hiển thị là dự báo cơ sở (chưa có dữ liệu chiến dịch để ước lượng tác động)",
+            "Ad_Spend_BRL": 5000.0,
+            "Baseline_Sales_BRL": 4.36,
+            "Predicted_Sales_BRL": 4.36,
+            "Incremental_Sales_BRL": null,
+            "Sales_Growth_%": null,
+            "ROAS": null,
+            "Marketing_ROI_%": null
+          }
+        ]
+      },
+      "marketing_uplift_demo": {
+        "base_product": {
+          "product_category_name": "informatica_acessorios",
+          "price": 180.0,
+          "freight_value": 22.5,
+          "product_weight_g": 650.0,
+          "ad_spend": 350.0
+        },
+        "ad_spend_levels": [
+          100.0,
+          500.0,
+          1000.0,
+          2000.0,
+          5000.0
+        ],
+        "elasticity": 0.15,
+        "results": [
+          {
+            "Interpretation": "Mô phỏng giả định phản hồi bão hòa phi tuyến (AED = 0.15); Lợi biên giảm dần khi ngân sách tăng.",
+            "Ad_Spend_BRL": 100.0,
+            "Baseline_Sales_BRL": 4.36,
+            "Predicted_Sales_BRL": 4.81,
+            "Incremental_Sales_BRL": 0.45,
+            "Sales_Growth_%": 10.4,
+            "ROAS": 0.0,
+            "Marketing_ROI_%": -99.55
+          },
+          {
+            "Interpretation": "Mô phỏng giả định phản hồi bão hòa phi tuyến (AED = 0.15); Lợi biên giảm dần khi ngân sách tăng.",
+            "Ad_Spend_BRL": 500.0,
+            "Baseline_Sales_BRL": 4.36,
+            "Predicted_Sales_BRL": 5.53,
+            "Incremental_Sales_BRL": 1.17,
+            "Sales_Growth_%": 26.88,
+            "ROAS": 0.0,
+            "Marketing_ROI_%": -99.77
+          },
+          {
+            "Interpretation": "Mô phỏng giả định phản hồi bão hòa phi tuyến (AED = 0.15); Lợi biên giảm dần khi ngân sách tăng.",
+            "Ad_Spend_BRL": 1000.0,
+            "Baseline_Sales_BRL": 4.36,
+            "Predicted_Sales_BRL": 5.92,
+            "Incremental_Sales_BRL": 1.57,
+            "Sales_Growth_%": 35.97,
+            "ROAS": 0.0,
+            "Marketing_ROI_%": -99.84
+          },
+          {
+            "Interpretation": "Mô phỏng giả định phản hồi bão hòa phi tuyến (AED = 0.15); Lợi biên giảm dần khi ngân sách tăng.",
+            "Ad_Spend_BRL": 2000.0,
+            "Baseline_Sales_BRL": 4.36,
+            "Predicted_Sales_BRL": 6.34,
+            "Incremental_Sales_BRL": 1.99,
+            "Sales_Growth_%": 45.67,
+            "ROAS": 0.0,
+            "Marketing_ROI_%": -99.9
+          },
+          {
+            "Interpretation": "Mô phỏng giả định phản hồi bão hòa phi tuyến (AED = 0.15); Lợi biên giảm dần khi ngân sách tăng.",
+            "Ad_Spend_BRL": 5000.0,
+            "Baseline_Sales_BRL": 4.36,
+            "Predicted_Sales_BRL": 6.92,
+            "Incremental_Sales_BRL": 2.57,
+            "Sales_Growth_%": 58.98,
+            "ROAS": 0.0,
+            "Marketing_ROI_%": -99.95
+          }
+        ]
+      },
+      "discount_scenario_demo": {
+        "original_price": 180.0,
+        "discount_rates": [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.5
+        ],
+        "assumed_units": 10,
+        "results": [
+          {
+            "Discount_Rate_%": 0,
+            "Discounted_Price_BRL": 180.0,
+            "Assumed_Units": 10,
+            "Scenario_Revenue_BRL": 1800.0,
+            "Required_Units_For_Ref_Revenue": 10,
+            "Revenue_Diff_vs_Ref_BRL": 0.0
+          },
+          {
+            "Discount_Rate_%": 10,
+            "Discounted_Price_BRL": 162.0,
+            "Assumed_Units": 10,
+            "Scenario_Revenue_BRL": 1620.0,
+            "Required_Units_For_Ref_Revenue": 12,
+            "Revenue_Diff_vs_Ref_BRL": -180.0
+          },
+          {
+            "Discount_Rate_%": 20,
+            "Discounted_Price_BRL": 144.0,
+            "Assumed_Units": 10,
+            "Scenario_Revenue_BRL": 1440.0,
+            "Required_Units_For_Ref_Revenue": 13,
+            "Revenue_Diff_vs_Ref_BRL": -360.0
+          },
+          {
+            "Discount_Rate_%": 30,
+            "Discounted_Price_BRL": 126.0,
+            "Assumed_Units": 10,
+            "Scenario_Revenue_BRL": 1260.0,
+            "Required_Units_For_Ref_Revenue": 15,
+            "Revenue_Diff_vs_Ref_BRL": -540.0
+          },
+          {
+            "Discount_Rate_%": 50,
+            "Discounted_Price_BRL": 90.0,
+            "Assumed_Units": 10,
+            "Scenario_Revenue_BRL": 900.0,
+            "Required_Units_For_Ref_Revenue": 20,
+            "Revenue_Diff_vs_Ref_BRL": -900.0
+          }
+        ]
+      }
+    },
+    "step_10_duration_seconds": 3.271,
+    "readme_synced": true
+  }
+}
