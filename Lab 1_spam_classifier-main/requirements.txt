@@ -1,0 +1,16 @@
+# ==============================================================================
+# SPAM EMAIL CLASSIFIER - DEPENDENCIES (YÊU CẦU MÔI TRƯỜNG DỰ ÁN)
+# ==============================================================================
+
+# Xử lý dữ liệu & tính toán số học
+numpy>=1.26.0
+pandas>=2.1.0
+scipy>=1.11.0
+
+# Học máy, công cụ tiền xử lý & tuần tự hóa mô hình
+scikit-learn>=1.3.0
+joblib>=1.3.0
+
+# Trực quan hóa dữ liệu và biểu đồ đánh giá
+matplotlib>=3.8.0
+seaborn>=0.13.0

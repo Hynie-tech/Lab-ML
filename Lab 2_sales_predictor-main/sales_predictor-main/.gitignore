@@ -1,0 +1,56 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_*
+# C environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Data
+data/processed/*
+!data/processed/.gitkeep
+
+# Results and Outputs
+results/saved_models/*
+!results/saved_models/.gitkeep
+results/figures/*
+!results/figures/.gitkeep
+results/metrics/*
+!results/metrics/.gitkeep
+
+# Notebook Results and Outputs
+notebooks/results/saved_models/*
+!notebooks/results/saved_models/.gitkeep
+notebooks/results/figures/*
+!notebooks/results/figures/.gitkeep
+notebooks/results/metrics/*
+!notebooks/results/metrics/.gitkeep
+
+# Jupyter Notebook Checkpoints
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+# Documentation
+docs/*
+!docs/algorithms/
+!docs/algorithms/**
+!docs/ML project_ Predicting Product Sales.pdf
+!docs/description_for_AI_working/
+!docs/description_for_AI_working/**
+!docs/reports/
+!docs/reports/**
+logs/
+# Testing
+.pytest_cache/
+.pytest_temp/
+data/*
+# Local task explanation documents
+/docs/GIAI_THICH_CHI_TIET_TASK_*.docx

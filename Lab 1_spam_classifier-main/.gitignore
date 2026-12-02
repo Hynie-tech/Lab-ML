@@ -1,0 +1,99 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# C/C++ build artifacts (nếu có)
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environments (Môi trường ảo)
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# IDEs & Code Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# Hệ điều hành (OS generated files)
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# Logs & profiling
+*.log
+logs/
+
+
+
+# Models & Trọng số huấn luyện (file nhị phân lớn)
+*.joblib
+*.pkl
+*.pickle
+results/saved_models/*
+!results/saved_models/.gitkeep
+
+# Kết quả chạy thực nghiệm (figures, metrics sinh ra khi train)
+results/figures/*
+!results/figures/.gitkeep
+results/metrics/*
+!results/metrics/.gitkeep
+
+# Kết quả chạy thực nghiệm riêng cho notebooks
+notebooks/results/saved_models/*
+!notebooks/results/saved_models/.gitkeep
+notebooks/results/figures/*
+!notebooks/results/figures/.gitkeep
+notebooks/results/metrics/*
+!notebooks/results/metrics/.gitkeep
+
+# Tài liệu và báo cáo cá nhân (Docs, PDF, Word, Notebook gốc lớn)
+docs/*
+docs/review_fixes.md
+docs/data_provenance.md
+results/experiments/
+results/archive/
+
+
+# Theo dõi tài liệu đề bài và thư mục thuật toán
+!docs/Algorithms/
+!docs/Algorithms/**
+!docs/ML project_ Classifying Spam Emails.pdf
+!docs/description_for_AI_working/
+!docs/description_for_AI_working/**
+!docs/reports/
+!docs/reports/**
+
+# Cho phép theo dõi cấu hình agent
+!docs/agents/
+!docs/agents/**
+data/processed/
+
+

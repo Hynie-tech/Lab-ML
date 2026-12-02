@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Báo cáo bài lab – Dự báo doanh thu bán hàng theo tuần (Weekly Sales Predictor)</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #1f2d3d;
+  --muted: #52637a;
+  --accent: #1e5966;
+  --accent-light: #eaf2f5;
+  --line: #d1dde5;
+  --soft: #f4f8fa;
+  --card-bg: #ffffff;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 20px; }
+body {
+  margin: 0;
+  background: #e9eff2;
+  color: var(--ink);
+  font: 16px/1.75 "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+}
+.paper {
+  max-width: 1140px;
+  margin: 28px auto;
+  padding: 48px 56px;
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+}
+header {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 25px;
+}
+.eyebrow {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+h1 {
+  font-size: 2.2rem;
+  line-height: 1.25;
+  margin: 10px 0 16px;
+  color: #143540;
+}
+h2 {
+  font-size: 1.45rem;
+  line-height: 1.4;
+  margin: 40px 0 16px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+  color: #1a4350;
+}
+h3 {
+  font-size: 1.15rem;
+  margin: 26px 0 10px;
+  color: var(--accent);
+}
+p { margin: 0 0 14px; }
+li { margin-bottom: 8px; }
+ul, ol { padding-left: 24px; }
+ol.steps { padding-left: 20px; }
+ol.steps li { margin-bottom: 12px; }
+.subtitle {
+  font-size: 1.15rem;
+  color: var(--muted);
+  font-weight: 400;
+  margin-bottom: 16px;
+}
+.source, figcaption, footer {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+a {
+  color: #125e8a;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+nav {
+  padding: 18px 24px 20px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin: 28px 0;
+}
+nav h2 {
+  margin-top: 0;
+  font-size: 1.15rem;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+nav ol {
+  columns: 2;
+  column-gap: 36px;
+  margin: 10px 0 0;
+  padding-left: 20px;
+}
+nav li {
+  break-inside: avoid;
+  margin-bottom: 6px;
+}
+.note, .qa {
+  background: #f1f6f8;
+  border-left: 4px solid var(--accent);
+  padding: 16px 20px;
+  margin: 22px 0;
+  border-radius: 0 6px 6px 0;
+}
+.qa p { margin: 8px 0 0; }
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+.meta span {
+  background: var(--soft);
+  padding: 6px 12px;
+  font-size: 0.86rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 20px 0;
+}
+.flow span {
+  padding: 10px 14px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 0.92rem;
+  text-align: center;
+}
+.flow b {
+  color: var(--accent);
+  font-size: 1.2rem;
+}
+code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.9em;
+  background: #edf2f5;
+  padding: 2px 5px;
+  border-radius: 3px;
+}
+pre {
+  padding: 16px 20px;
+  background: #edf2f5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 0.9em;
+}
+pre code {
+  padding: 0;
+  background: transparent;
+}
+.formula {
+  background: #faf9f5;
+  border: 1px solid #e8e2d5;
+  border-left: 4px solid #bfa15f;
+  padding: 16px 22px;
+  margin: 20px 0;
+  border-radius: 0 6px 6px 0;
+  line-height: 1.9;
+}
+.table-wrap {
+  overflow-x: auto;
+  margin: 20px 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  margin: 18px 0;
+}
+.table-wrap table { margin: 0; }
+caption {
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: 8px;
+  color: var(--muted);
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+thead th {
+  background: #e9f0f3;
+  color: #173b47;
+  font-weight: 600;
+}
+tbody tr:nth-child(even) {
+  background: #fbfdfe;
+}
+.matrix td {
+  text-align: center;
+}
+figure {
+  margin: 26px 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px;
+  background: #fafcff;
+}
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: auto;
+  border-radius: 4px;
+}
+figcaption {
+  padding-top: 10px;
+  text-align: center;
+}
+footer {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+@media (max-width: 768px) {
+  body { font-size: 15px; }
+  .paper { margin: 0; padding: 24px 18px; border: 0; border-radius: 0; }
+  h1 { font-size: 1.8rem; }
+  h2 { font-size: 1.3rem; }
+  nav ol { columns: 1; }
+  .flow { gap: 8px; }
+  .flow span { width: auto; max-width: none; font-size: 0.85rem; padding: 8px 10px; }
+  th, td { padding: 7px; }
+  table { font-size: 0.8rem; }
+}
+
+@media print {
+  @page { size: A4; margin: 16mm 14mm; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  body { background: #fff; font-size: 10pt; line-height: 1.5; color: #000; }
+  .paper { max-width: none; margin: 0; padding: 0; border: 0; box-shadow: none; }
+  h1 { font-size: 20pt; }
+  h2 { font-size: 14pt; page-break-after: avoid; }
+  h3 { font-size: 11pt; page-break-after: avoid; }
+  h1, h2, h3, caption { break-after: avoid; }
+  tr, figure, .qa, .formula, .note { break-inside: avoid; }
+  thead { display: table-header-group; }
+  table { font-size: 8.5pt; }
+  th, td { padding: 5px 8px; }
+  pre { font-size: 8pt; }
+  a { color: inherit; text-decoration: none; }
+  img { max-height: 160mm; object-fit: contain; }
+  nav { display: none; }
+  .flow { display: flex !important; flex-wrap: wrap !important; gap: 6px 8px !important; align-items: center !important; margin: 12px 0 !important; page-break-inside: avoid; break-inside: avoid; }
+  .flow span { display: inline-block !important; width: auto !important; max-width: none !important; padding: 6px 10px !important; font-size: 8.5pt !important; border: 1px solid #c8d3d9 !important; background: #f4f8fa !important; border-radius: 4px !important; text-align: center !important; }
+  .flow b { display: inline-block !important; color: #1e5966 !important; font-size: 9.5pt !important; margin: 0 2px !important; }
+  .note { background: #f1f6f8 !important; border-left: 4px solid #1e5966 !important; }
+  .formula { background: #faf9f5 !important; border: 1px solid #e8e2d5 !important; border-left: 4px solid #bfa15f !important; }
+}
+</style>
+</head>
+<body><div class="paper"><header><div class="eyebrow">Bài thực hành môn Học máy</div><h1>Dự báo doanh thu sản phẩm theo tuần</h1><p class="subtitle">Cài đặt mô hình bằng NumPy và so sánh kết quả trên dữ liệu Olist.</p><div class="meta"><span><b>Đơn vị:</b> BRL</span><span><b>Dữ liệu:</b> 1.198.182 mẫu sản phẩm–tuần</span><span><b>Mô hình được chọn:</b> Two-Stage Hurdle</span><span><b>Lần chạy:</b> 11/11/2026, chế độ full</span></div></header>
+<nav><h2>Mục lục</h2><ol><li><a href="#sec-1">Mục tiêu và cách đánh giá</a></li><li><a href="#sec-2">Luồng xử lý của chương trình</a></li><li><a href="#sec-3">Dữ liệu và cách chia theo thời gian</a></li><li><a href="#sec-4">Bảng sản phẩm–tuần và biến mục tiêu</a></li><li><a href="#sec-5">Xây dựng đặc trưng</a></li><li><a href="#sec-6">Tiền xử lý dữ liệu</a></li><li><a href="#sec-7">Các mô hình và baseline</a></li><li><a href="#sec-8">Tuning và lựa chọn mô hình</a></li><li><a href="#sec-9">Cấu hình và thời gian huấn luyện</a></li><li><a href="#sec-10">Kết quả trên tập Test</a></li><li><a href="#sec-11">Phân tích các mẫu dự báo sai</a></li><li><a href="#sec-12">Lưu mô hình và ứng dụng minh họa</a></li><li><a href="#sec-13">Kiểm thử và cách chạy lại</a></li><li><a href="#sec-14">Hạn chế và hướng cải thiện</a></li><li><a href="#sec-15">Các tệp dùng để đối chiếu</a></li></ol></nav>
+<section id="sec-1">
+<h2>1. Mục tiêu và cách đánh giá</h2>
+<p>Bài lab thực hành dự báo tổng doanh thu của từng sản phẩm trong tuần tiếp theo từ dữ liệu Olist. Mục tiêu học tập là tự cài đặt các mô hình bằng NumPy, xây dựng đặc trưng từ lịch sử và so sánh kết quả với các baseline đơn giản.</p>
+<p>Mỗi mẫu là một cặp sản phẩm–tuần. Doanh thu được tính bằng tổng <code>price</code> của các món hàng, không cộng phí vận chuyển. Vì không có dữ liệu tồn kho, doanh thu quan sát được chưa thể xem là toàn bộ nhu cầu của khách hàng.</p>
+<p>Trong 293.717 mẫu Test, có hơn 97% số tuần không bán được đồng nào (286.058 mẫu bằng 0 BRL) và chỉ khoảng 2,6% số tuần có doanh thu (7.659 mẫu). Vì dữ liệu phần lớn là số 0 nên các chỉ số đánh giá có sự chênh lệch lớn giữa các mô hình:</p>
+<ul>
+  <li><b>Về MAE và WAPE:</b> Cách đoán đơn giản là luôn đoán 0 (Zero Baseline) cho MAE rất thấp (4,28 BRL) và WAPE = 1,0. Tuy nhiên, đoán toàn bộ bằng 0 thì không dùng được trong thực tế vì không bao giờ biết trước tuần nào có khách mua. Mô hình Hurdle tính xác suất có đơn nhân với số tiền dự kiến, nên ở các tuần không bán nó vẫn đoán ra một số tiền nhỏ (vài BRL). Khi cộng dồn các sai số nhỏ này qua hàng trăm nghìn tuần, MAE và WAPE bị kéo lên cao (MAE 8,44 BRL, WAPE 1,97). Sau này nếu muốn giảm MAE ở các tuần không bán, có thể đặt thêm ngưỡng xác suất (ví dụ dưới 30% thì cho về 0 luôn) thay vì nhân trung bình như hiện tại.</li>
+  <li><b>Về RMSE và $R^2$:</b> Ở những tuần thực sự có bán hàng, mô hình Hurdle bắt nhịp tốt hơn và ít bị lệch quá xa ở các tuần bán nhiều. Nhờ đó mô hình đạt RMSE thấp nhất (49,23 BRL) và $R^2$ dương (0,1148, trong khi đoán toàn bộ bằng 0 có $R^2$ âm). Do mục tiêu chính là giảm sai số lớn ở các tuần có bán, nhóm ưu tiên dùng RMSE trên tập Validation để chọn mô hình.</li>
+</ul>
+<div class="formula"><b>MAE và RMSE (BRL)</b>
+$$\mathrm{MAE}=\frac{1}{N}\sum_i |s_i-\hat{s}_i|,\qquad \mathrm{RMSE}=\sqrt{\frac{1}{N}\sum_i(s_i-\hat{s}_i)^2}$$
+MAE cho biết sai số tuyệt đối trung bình; RMSE nhạy hơn với sai số lớn. Bài lab dùng RMSE trên Validation để chọn mô hình. MSE cũng được lưu trong CSV, với đơn vị BRL bình phương.</div>
+<div class="formula"><b>Hệ số xác định $R^2$</b>
+$$R^2=1-\frac{\sum_i(s_i-\hat{s}_i)^2}{\sum_i(s_i-\bar{s})^2}$$
+Giá trị dương cho biết tổng sai số bình phương thấp hơn cách dự báo bằng trung bình của chính tập đánh giá. Điều này chưa nói lên mức cải thiện có ý nghĩa thống kê hay lợi ích kinh doanh.</div>
+<div class="formula"><b>WAPE</b>
+$$\mathrm{WAPE}=\frac{\sum_i|s_i-\hat{s}_i|}{\sum_i s_i}$$
+Mẫu có doanh thu bằng 0 không gây phép chia riêng cho 0 như MAPE. Theo công thức, WAPE không xác định khi tổng doanh thu bằng 0. Code hiện dùng quy ước: nếu tổng thực tế không vượt $10^{-9}$, trả 0 khi tổng sai số cũng không vượt ngưỡng đó, ngược lại trả 1. Đây là fallback của chương trình, không phải giá trị suy ra từ công thức. Các bảng ghi dạng tỷ số; ví dụ 1,9730 tương ứng khoảng 197,30%.</div>
+<div class="formula"><b>Điểm phạt dự báo thiếu và thừa</b>
+$$\mathrm{Cost\_Per\_Item}=\frac{1}{N}\sum_i\left[10\max(0,s_i-\hat{s}_i)+2\max(0,\hat{s}_i-s_i)\right]$$
+Hai trọng số 10 và 2 là giả định của bài lab. Chỉ số này được tính trên sai lệch doanh thu của mỗi mẫu sản phẩm–tuần, không phải chi phí kho thực tế hay chi phí cho mỗi món hàng.</div>
+</section>
+<section id="sec-2">
+<h2>2. Luồng xử lý của chương trình</h2>
+<h3>2.1. Luồng huấn luyện và đánh giá</h3>
+<p><code>main.py</code> điều phối 10 bước: nạp dữ liệu, lọc giao dịch, tạo bảng tuần, vẽ EDA, chia dữ liệu và tiền xử lý, train, tuning, đánh giá Test, phân tích sai số, lưu mô hình và chạy ví dụ. Sơ đồ sau tóm tắt các nhóm xử lý chính.</p>
+<div class="flow"><span>CSV Olist</span><b>&rarr;</b><span>Lọc và tạo bảng tuần</span><b>&rarr;</b><span>Chia Train / Validation / Test</span><b>&rarr;</b><span>Fit preprocessing trên Train</span><b>&rarr;</b><span>Train và chọn bằng Validation</span><b>&rarr;</b><span>Đánh giá Test, lưu kết quả</span></div>
+<h3>2.2. Luồng suy luận (dự báo)</h3>
+<p>Luồng dưới đây áp dụng cho dự báo doanh thu tuần từ thông tin một sản phẩm hoặc nhiều sản phẩm trong CSV. Trước khi dự báo, ứng dụng tải model và pipeline từ <code>best_sales_model.pkl</code>.</p>
+<div class="flow" aria-label="Luồng suy luận dự báo doanh thu tuần">
+  <span><b>Dữ liệu đầu vào</b><br><small>Tuần đích, danh mục, giá và lịch sử</small></span><b aria-hidden="true">&rarr;</b>
+  <span><b>Kiểm tra và chuẩn bị</b><br><small>Dict / DataFrame, kiểm tra giá</small></span><b aria-hidden="true">&rarr;</b>
+  <span><b>Pipeline đã fit</b><br><small>Tạo đặc trưng và transform()</small></span><b aria-hidden="true">&rarr;</b>
+  <span><b>Ma trận đặc trưng</b><br><small>Đúng thứ tự cột đã lưu</small></span><b aria-hidden="true">&rarr;</b>
+  <span><b>Mô hình đã train</b><br><small>predict() trả nhãn log</small></span><b aria-hidden="true">&rarr;</b>
+  <span><b>Chuyển về BRL</b><br><small>max(0, expm1(dự báo log))</small></span><b aria-hidden="true">&rarr;</b>
+  <span><b>Doanh thu dự báo</b><br><small>Một giá trị cho mỗi sản phẩm–tuần</small></span>
+</div>
+<ol class="steps">
+  <li><b>Chuẩn bị đầu vào:</b> người dùng cung cấp tuần dự báo và các giá trị lịch sử có trước tuần đó. Với pipeline tuần, nếu thiếu cột thời gian, hàm dùng tuần mặc định đã lưu; nếu thiếu một cột lịch sử, hàm thêm cột đó với giá trị 0. Đây là quy ước xử lý thiếu đầu vào, không có nghĩa lịch sử thực tế chắc chắn bằng 0.</li>
+  <li><b>Biến đổi dữ liệu:</b> <code>pipeline.transform()</code> tạo đặc trưng, điền dữ liệu thiếu, mã hóa danh mục và chuẩn hóa bằng các tham số đã học trên Train. Trong snapshot này, đầu ra có 89 cột.</li>
+  <li><b>Tính dự báo:</b> <code>model.predict()</code> nhận ma trận đặc trưng. Với Hurdle đang được lưu, mô hình nhân xác suất có doanh thu với dự báo doanh thu dương, sau đó trả kết quả dạng <code>log1p</code> để dùng chung giao diện.</li>
+  <li><b>Trả kết quả:</b> <code>predict_sales()</code> dùng <code>expm1</code> và chặn dưới bằng 0, trả một mảng doanh thu BRL để ứng dụng hiển thị.</li>
+</ol>
+<p>Nếu đầu vào đã là ma trận NumPy hoặc SciPy sparse đã tiền xử lý, hàm bỏ qua bước chuẩn bị và <code>transform()</code>, gọi thẳng model. Bên gọi cần bảo đảm ma trận có đúng đặc trưng và thứ tự cột như khi train.</p>
+<p>Luồng suy luận chỉ sử dụng model và các tham số tiền xử lý đã lưu, không huấn luyện hay fit lại trên dữ liệu cần dự báo.</p>
+<p>Luồng đánh giá tuần là <i>rolling-origin one-week-ahead</i>: ở mỗi tuần đích, có thể dùng lịch sử thực tế của các tuần trước đó, kể cả tuần trước nằm trong giai đoạn Validation hoặc Test. Đây không phải dự báo đồng thời nhiều tuần từ một mốc cố định.</p>
+<p>Nhánh proxy bảy ngày từ giao dịch đầu dùng mô hình riêng. Phần marketing và giảm giá là ví dụ mô phỏng theo giả định, được trình bày ở mục 12.</p>
+</section>
+<section id="sec-3">
+<h2>3. Dữ liệu và cách chia theo thời gian</h2>
+<p>Dữ liệu nguồn gồm thông tin đơn hàng, các món trong đơn, sản phẩm, đánh giá, khách hàng và người bán. Pipeline ghép các bảng cần thiết và lọc theo trạng thái <code>delivered</code>. Đây là trạng thái ghi nhận cuối kỳ; bài lab chưa tái dựng trạng thái đơn hàng tại từng thời điểm dự báo.</p>
+<p>Chia dữ liệu theo thứ tự các tuần với tỷ lệ mục tiêu 80/10/10. Trong lần chạy này, 98 tuần được chia thành 78 tuần Train, 10 tuần Validation và 10 tuần Test. Số sản phẩm thay đổi theo thời gian nên tỷ lệ số dòng khác tỷ lệ số tuần.</p><div class="table-wrap"><table><caption>Bảng 3.1. Split trong pipeline_run_report.json</caption><thead><tr><th>Tập</th><th>Số tuần</th><th>Ngày đầu tuần: từ → đến</th><th>Số dòng</th><th>Tỷ lệ dòng</th></tr></thead><tbody><tr><td>Train</td><td>78</td><td>2016-10-10 → 2018-04-02</td><td>655.066</td><td>54,67%</td></tr><tr><td>Validation</td><td>10</td><td>2018-04-09 → 2018-06-11</td><td>249.399</td><td>20,81%</td></tr><tr><td>Test</td><td>10</td><td>2018-06-18 → 2018-08-20</td><td>293.717</td><td>24,51%</td></tr></tbody></table></div>
+<p><b>Lý do tỷ lệ dòng không tròn 80/10/10:</b> Nhóm chia dữ liệu theo tuần (78 tuần Train, 10 tuần Val, 10 tuần Test) để giữ đúng trình tự thời gian và tránh việc dữ liệu tuần này bị lộ sang tuần khác. Không chia ngẫu nhiên theo số dòng vì nếu chia như vậy, các sản phẩm trong cùng một tuần sẽ bị xé lẻ vào cả tập Train và Test. Do sàn Olist có thêm nhiều sản phẩm mới theo thời gian, các tuần về sau có nhiều dòng hơn các tuần đầu, dẫn đến tỷ lệ dòng thực tế là 54,67% / 20,81% / 24,51%. Càng về sau, doanh thu trung bình mỗi tuần cũng giảm dần (từ 8,04 xuống 4,28 BRL) và tỷ lệ tuần không bán tăng lên, khiến việc dự báo ở các tuần Test khó hơn.</p>
+<p>Train dùng để học tham số; Validation dùng để chọn cấu hình và mô hình; Test dùng để báo cáo kết quả sau lựa chọn. Việc giữ đúng thứ tự thời gian giúp hạn chế sử dụng thông tin tương lai, nhưng không loại bỏ được hạn chế của các trường dữ liệu hồi cứu.</p><figure><img src="../../results/figures/eda_temporal_split_distribution.png" alt="Hình 3.1. Phân bố dữ liệu theo ba giai đoạn thời gian."><figcaption>Hình 3.1. Phân bố dữ liệu theo ba giai đoạn thời gian.</figcaption></figure>
+</section>
+<section id="sec-4">
+<h2>4. Bảng sản phẩm–tuần và biến mục tiêu</h2>
+<p>Code bỏ tuần đầu và tuần cuối của nguồn vì có thể chưa đủ ngày quan sát. Với mỗi sản phẩm còn lại, lưới tuần bắt đầu từ tuần bán đầu tiên đến tuần cuối của khoảng đã giữ. Tuần bán đầu được dùng làm lịch sử và bị loại khỏi tập mẫu dự báo; target đầu tiên nằm ở tuần kế tiếp. Tuần không có giao dịch được giữ lại với doanh thu bằng 0. Cách làm này giúp mô hình học cả những tuần có bán và không bán; sản phẩm chưa từng có giao dịch vẫn không xuất hiện trong bảng.</p>
+<div class="formula">$$s_{p,t}=\sum_{j\in\text{các món của sản phẩm }p\text{ trong tuần }t}\mathrm{price}_j$$
+Tuần được tính từ thứ Hai đến Chủ nhật. Mỗi dòng món hàng đóng góp giá bán của nó; <code>order_item_id</code> là thứ tự món trong đơn, không phải số lượng.</div>
+<p>Bảng thu được có 1.198.182 dòng, trong đó khoảng 96,21% có doanh thu bằng 0. Tỷ lệ 97,39% ở mục 1 chỉ tính riêng trên Test.</p>
+<div class="formula"><b>Biến đổi mục tiêu</b>
+$$y=\log(1+s),\qquad \hat{s}=\max(0,\mathrm{expm1}(\hat{y}))$$
+Logarithm nén khoảng giá trị của doanh thu lớn. Tuy vậy, tối ưu sai số trong không gian log không tương đương tối ưu sai số trên BRL. Vì vậy, bước chọn mô hình và báo cáo đều tính metrics sau khi chuyển về BRL.</div><figure><img src="../../results/figures/weekly_target_distribution.png" alt="Hình 4.1. Phân bố doanh thu tuần trong lần chạy được lưu."><figcaption>Hình 4.1. Phân bố doanh thu tuần trong lần chạy được lưu.</figcaption></figure>
+</section>
+<section id="sec-5">
+<h2>5. Xây dựng đặc trưng</h2>
+<p>Trong lần chạy này, pipeline tạo 89 cột: 16 cột số và 73 cột danh mục sau One-Hot Encoding. Các biến lag và rolling dùng dữ liệu trước tuần đích. Số cột danh mục phụ thuộc vào dữ liệu Train.</p><div class="table-wrap">
+    <table>
+      <caption>Bảng 5.1: Bảng phân loại 89 đặc trưng trong ma trận thiết kế</caption>
+      <thead>
+        <tr>
+          <th>Nhóm đặc trưng</th>
+          <th>Số lượng biến</th>
+          <th>Tên biến tiêu biểu</th>
+          <th>Cách tính và ý nghĩa</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>1. Trễ doanh số (Lags)</b></td>
+          <td>3 biến</td>
+          <td><code>last_week_sales</code>, <code>sales_lag_2_weeks</code>, <code>sales_lag_4_weeks</code></td>
+          <td>Doanh thu tại các tuần $t-1, t-2, t-4$.</td>
+        </tr>
+        <tr>
+          <td><b>2. Cửa sổ trượt (Rolling)</b></td>
+          <td>3 biến</td>
+          <td><code>sales_mean_4_weeks</code>, <code>sales_std_4_weeks</code>, <code>last_week_units</code></td>
+          <td>Trung bình động và độ biến động doanh số 4 tuần gần nhất; số lượng món đã bán tuần trước.</td>
+        </tr>
+        <tr>
+          <td><b>3. Giá bán</b></td>
+          <td>1 biến</td>
+          <td><code>price</code></td>
+          <td>Giá trung bình của tuần gần nhất có giao dịch trước tuần đích; điền tiếp giá lịch sử cho tuần không bán.</td>
+        </tr>
+        <tr>
+          <td><b>4. Đánh giá & Khách hàng</b></td>
+          <td>5 biến</td>
+          <td><code>past_review_count</code>, <code>past_review_rating</code>, <code>customer_past_spend</code>, <code>customer_past_orders</code>, <code>customer_state_count</code></td>
+          <td>Dùng đánh giá có trước tuần đích và lịch sử của nhóm khách mua gần nhất trong quá khứ. Không lấy đánh giá của tuần đích làm đặc trưng.</td>
+        </tr>
+        <tr>
+          <td><b>5. Thời gian</b></td>
+          <td>4 biến</td>
+          <td><code>weeks_since_first_sale</code>, <code>month_sin</code>, <code>month_cos</code>, <code>is_peak_shopping_season</code></td>
+          <td>Mã hóa chu kỳ 12 tháng: $\sin(2\pi m / 12)$ và $\cos(2\pi m / 12)$ để giữ tính liên tục giữa tháng 12 và tháng 1; cờ báo mùa cao điểm Black Friday & Giáng Sinh.</td>
+        </tr>
+        <tr>
+          <td><b>6. Danh mục sản phẩm</b></td>
+          <td>73 biến</td>
+          <td><code>category_*</code> (One-Hot Encoded)</td>
+          <td>73 biến nhị phân đại diện cho 73 danh mục ngành hàng Olist (cama_mesa_banho, beleza_saude, informatica_acessorios...).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div><div class="note"><b>Lưu ma trận thưa:</b> Pipeline dùng <code>scipy.sparse.csr_matrix</code> cho đầu ra gồm phần số và One-Hot. Các mô hình có thể chuyển dữ liệu sang dense khi tính toán, nên dùng sparse không có nghĩa toàn bộ quá trình train đều tiết kiệm bộ nhớ. Lần chạy được lưu chưa cung cấp benchmark RAM hoặc mức tăng tốc để so sánh.</div>
+</section>
+<section id="sec-6">
+<h2>6. Tiền xử lý dữ liệu</h2>
+<p><code>CustomDataPipeline</code> tạo đặc trưng rồi áp dụng các bước tiền xử lý. Trung vị, danh mục và tham số chuẩn hóa được học từ Train; Validation và Test dùng lại các giá trị này.</p>
+<ol><li><b>Điền dữ liệu thiếu:</b> <code>CustomImputer</code> dùng trung vị cho cột số và mode cho cột phân loại. Nếu cột Train không có giá trị hợp lệ, fallback tương ứng là 0 và <code>other</code>. Các giá trị lịch sử mặc định còn được xử lý ở bước chuẩn bị đặc trưng.</li>
+<li><b>One-Hot Encoding:</b> danh mục mới chưa gặp khi fit được biểu diễn bằng vector 0.</li>
+<li><b>Chuẩn hóa:</b> tính $z=(x-\mu)/(\sigma+10^{-8})$. Nếu độ lệch chuẩn trên Train bằng 0, code thay mẫu số chuẩn hóa bằng $1+10^{-8}$. Giá trị mới khác trung bình Train vì vậy không nhất thiết trở thành 0.</li>
+<li><b>Xử lý ngoại lai:</b> Pipeline có sẵn chức năng kẹp ngoại lai (capping), nhưng ở luồng tuần nhóm chủ động không dùng (để <code>outlier_cols=[]</code>) và không kẹp doanh thu mục tiêu. Lý do là các tuần có doanh thu cao phản ánh đơn hàng mua sắm số lượng lớn hoặc sản phẩm đắt tiền có thật, không phải lỗi nhập liệu. Nhóm giữ nguyên dữ liệu gốc để xem mô hình xử lý các trường hợp này ra sao, thay vì cắt bớt để làm đẹp điểm số.</li>
+<li><b>Ghép cột:</b> kết hợp phần số (16 cột) và phần danh mục (73 cột One-Hot) theo thứ tự <code>feature_names_</code> đã lưu, tạo thành ma trận 89 đặc trưng.</li></ol>
+<p>Pipeline có cache để dùng lại ma trận và bộ tiền xử lý khi fingerprint còn hợp lệ. Cờ <code>--force-reprocess</code> yêu cầu xử lý lại dữ liệu.</p>
+</section>
+<section id="sec-7">
+<h2>7. Các mô hình và baseline</h2>
+<p>Bài lab tự cài đặt năm mô hình bằng NumPy, không dùng lớp mô hình của scikit-learn. Bốn baseline được dùng làm mốc so sánh trước khi đọc kết quả của các mô hình phức tạp hơn.</p>
+<h3>7.1. Baseline</h3><ul><li><b>Zero Baseline:</b> luôn dự báo 0 BRL.</li><li><b>Revenue Mean Baseline:</b> dự báo bằng doanh thu trung bình trên Train.</li><li><b>Mean Baseline:</b> dự báo trung bình nhãn log trên Train rồi chuyển về BRL.</li><li><b>Previous Week Baseline:</b> dùng doanh thu tuần liền trước.</li></ul>
+<h3>7.2. Linear Regression</h3><div class="formula">$$w=(X_b^TX_b+\alpha D)^{+}X_b^Ty,\qquad \alpha=10^{-5}$$
+Ở đây $X_b$ gồm cột intercept; $D$ là ma trận đường chéo với phần tử của intercept bằng 0, các phần tử còn lại bằng 1. Dấu $+$ là pseudo-inverse (<code>np.linalg.pinv</code>). Thành phần Ridge nhỏ giúp ổn định phép giải và không phạt intercept. Mô hình học trên nhãn log và có chặn dự báo theo Train. Sau phép mũ, sai số trên BRL vẫn có thể lớn.</div>
+<p>Ở lần chạy này, Linear Regression có Test RMSE lên tới 5.511,6709 BRL và Validation RMSE là 11.211,0106 BRL, cao vượt trội so với các mô hình còn lại.</p>
+<p><b>Vì sao Linear Regression có RMSE rất lớn?</b> Khi chạy thử nghiệm thêm với mô hình Ridge (thử phạt L2 với $\alpha$ từ $10^{-5}$ đến $100$), RMSE vẫn không giảm. Nguyên nhân chính nằm ở phép đổi ngược từ log về tiền thật bằng hàm <code>expm1</code> ($e^{\hat{y}} - 1$). Linear Regression không có giới hạn trên; chỉ cần mô hình đoán nhãn log hơi lệch lên ở một vài mẫu là khi đổi ngược bằng hàm mũ, doanh thu dự báo sẽ vọt lên hàng trăm nghìn BRL (chỉ 1% mẫu sai nhiều nhất đã chiếm phần lớn tổng lỗi). Trong thử nghiệm đối chứng, khi nhóm chặn các giá trị log dự báo không vượt quá mức lớn nhất của tập Train, RMSE giảm xuống ngay lập tức. Điều này cho thấy lỗi lớn ở đây là do hàm mũ khuếch đại dự báo của mô hình tuyến tính, không phải do thiếu regularization hay lỗi code.</p>
+<h3>7.3. Decision Tree</h3><div class="formula">$$\Delta\mathrm{Var}=\mathrm{Var}(S)-\frac{|S_L|}{|S|}\mathrm{Var}(S_L)-\frac{|S_R|}{|S|}\mathrm{Var}(S_R)$$
+Cây chọn điểm chia làm giảm phương sai nhiều nhất trong các ứng viên. Dự báo tại lá là trung bình nhãn log của các mẫu trong lá.</div>
+<p>Khi một đặc trưng có hơn 16 giá trị phân biệt tại nút, code lấy 16 phân vị từ 5% đến 95% trên tập giá trị phân biệt làm ứng viên ngưỡng chia. Nếu có từ 2 đến 16 giá trị, code dùng trung điểm giữa các giá trị kề nhau; cột hằng được bỏ qua. Cách này giảm số ngưỡng cần thử nhưng có thể bỏ qua điểm chia tốt hơn. Bài lab chưa đo mức chênh lệch chất lượng hoặc thời gian so với duyệt mọi ngưỡng.</p>
+<h3>7.4. Random Forest</h3><div class="formula">$$\hat{y}_{RF}(x)=\frac{1}{B}\sum_{b=1}^{B}T_b(x)$$
+Mỗi cây lấy mẫu có hoàn lại với số lần lấy bằng số dòng Train. Một dòng có thể xuất hiện nhiều lần. Tại mỗi nút, cấu hình <code>sqrt</code> chọn khoảng $\sqrt{D}$ đặc trưng để xét chia.</div>
+<p>Lấy trung bình nhiều cây nhằm giảm độ biến động so với một cây đơn. Trong thực nghiệm này, Random Forest không có RMSE thấp hơn Decision Tree.</p>
+<h3>7.5. Gradient Boosting</h3><div class="formula">$$r_i^{(m)}=y_i-\hat{y}_i^{(m-1)},\qquad \hat{y}^{(m)}(x)=\hat{y}^{(m-1)}(x)+\eta h_m(x)$$
+Bắt đầu từ trung bình nhãn log, mỗi cây mới học phần dư của các cây trước. Số cây, độ sâu và learning rate ảnh hưởng cả chất lượng lẫn thời gian train.</div>
+<h3>7.6. Two-Stage Hurdle</h3><p>Đặc trị bài toán phân phối doanh thu thưa (&gt;97% tuần bằng 0 BRL). Mô hình gồm hai giai đoạn độc lập được cài đặt thuần NumPy từ đầu:</p>
+<ul>
+  <li><b>Stage 1 (Phân loại xác suất phát sinh đơn):</b> Cây quyết định hồi quy học trên nhãn nhị phân $z_i = \mathbb{I}(y_i > 0)$. Tại mỗi nút lá, giá trị trung bình chính là xác suất thực nghiệm có đơn hàng $\hat{p} \in [0, 1]$.</li>
+  <li><b>Stage 2 (Hồi quy quy mô doanh thu dương):</b> Cây quyết định hồi quy chỉ huấn luyện trên các mẫu có phát sinh doanh thu ($y_i > 0$) trong không gian nhãn log $\log(1+y_i)$.</li>
+</ul>
+<div class="formula">$$\hat{s}=\hat{p}(s>0\mid x)\max(0,\mathrm{expm1}(\hat{y}_{pos})),\qquad \hat{y}=\log(1+\hat{s})$$
+Hàm <code>predict()</code> trả lại log để dùng chung giao diện với các mô hình khác. Khi đánh giá, kết quả được chuyển về BRL.</div>
+<div class="note"><b>Lưu ý về phép đổi ngược log (Bất đẳng thức Jensen):</b>
+$$\exp(\mathbb{E}[\log(1+S)])-1\leq\mathbb{E}[S]$$
+Khi đổi ngược từ log về tiền thật, giá trị nhận được có xu hướng nhỏ hơn hoặc bằng giá trị trung bình thực tế. Điều này vô tình lại có lợi: nó giúp dự báo ở nhánh doanh thu dương không bị đội lên quá cao bởi các ngoại lai lớn. Dù vậy, Stage 2 chỉ tối ưu sai số trong không gian log chứ không tối ưu trực tiếp RMSE tiền thật của cả mô hình; việc Hurdle đạt RMSE tốt nhất ở đây là kết quả kiểm chứng thực tế trên tập Validation.</div>
+</section>
+<section id="sec-8">
+<h2>8. Tuning và lựa chọn mô hình</h2>
+<p>Grid search thử 18 cấu hình của Random Forest, Decision Tree và Gradient Boosting. Mỗi cấu hình được fit trên Train và chấm bằng RMSE BRL trên 249.399 mẫu Validation.</p><div class="table-wrap"><table><caption>Bảng 8.1. Cấu hình tốt nhất trong từng nhóm tuning</caption><thead><tr><th>Nhóm</th><th>Tham số trong grid</th><th>Validation RMSE (BRL)</th></tr></thead><tbody><tr><td>Random Forest</td><td><code>{&quot;n_estimators&quot;: 10, &quot;max_depth&quot;: 8, &quot;min_samples_split&quot;: 10}</code></td><td>61,9221</td></tr><tr><td>Decision Tree</td><td><code>{&quot;max_depth&quot;: 8, &quot;min_samples_leaf&quot;: 10}</code></td><td>59,2288</td></tr><tr><td>Gradient Boosting</td><td><code>{&quot;n_estimators&quot;: 30, &quot;max_depth&quot;: 3, &quot;learning_rate&quot;: 0.1}</code></td><td>61,2637</td></tr></tbody></table></div><p>Decision Tree với <code>max_depth=8</code>, <code>min_samples_leaf=10</code> có RMSE thấp nhất trong grid và được ghi là <code>Tuned Model</code>. Sau đó, pipeline so sánh ứng viên này với chín mô hình/baseline đã train ban đầu.</p><div class="table-wrap"><table><caption>Bảng 8.2. Lựa chọn mô hình từ validation_comparison.csv</caption><thead><tr><th>Mô hình</th><th>Validation RMSE (BRL)</th><th>Được chọn</th></tr></thead><tbody><tr><td>Zero Baseline</td><td>63,6067</td><td></td></tr><tr><td>Revenue Mean Baseline</td><td>63,3996</td><td></td></tr><tr><td>Mean Baseline</td><td>63,5862</td><td></td></tr><tr><td>Previous Week Baseline</td><td>81,9053</td><td></td></tr><tr><td>Linear Regression</td><td>11.211,0106</td><td></td></tr><tr><td>Decision Tree</td><td>61,1664</td><td></td></tr><tr><td>Random Forest</td><td>63,1106</td><td></td></tr><tr><td>Gradient Boosting</td><td>62,8054</td><td></td></tr><tr><td>Two-Stage Hurdle</td><td>55,9393</td><td>Có</td></tr><tr><td>Tuned Model</td><td>59,2288</td><td></td></tr></tbody></table></div><p>Two-Stage Hurdle được chọn với Validation RMSE <b>55,9393 BRL</b>. Mô hình này sử dụng độ sâu hai cây lần lượt là 5 và 6, <code>min_samples_leaf=10</code>. Test không được dùng để chọn mô hình.</p>
+<p><b>Về việc chọn Two-Stage Hurdle:</b> Bước Grid Search 18 cấu hình ở trên chỉ áp dụng cho Decision Tree, Random Forest và Gradient Boosting. Two-Stage Hurdle là mô hình hai giai đoạn được đưa vào để xử lý riêng dữ liệu nhiều số 0. Dù chỉ dùng tham số mặc định ban đầu (độ sâu 5 và 6), Hurdle đã đạt Validation RMSE 55,94 BRL, tốt hơn cả cây đơn sau khi đã tune (59,23 BRL). Do thời gian chạy có hạn, bài lab chưa chạy tuning thêm cho Hurdle, và đây cũng là hướng có thể cải thiện tiếp sau này.</p>
+</section>
+<section id="sec-9">
+<h2>9. Cấu hình và thời gian huấn luyện</h2>
+<p>Snapshot kết thúc ngày 11/11/2026 lúc 22:49:49, dùng chế độ <code>full</code> với 655.066 dòng Train, seed 42. Tổng thời gian ghi nhận là 2.180,89 giây; riêng bước tuning là 1.800,62 giây. Các thời gian dưới đây thuộc lần chạy này và có thể thay đổi theo máy.</p><div class="table-wrap"><table><caption>Bảng 9.1. Cấu hình và thời gian fit trước tuning</caption><thead><tr><th>Mô hình</th><th>Tham số chính</th><th>Fit time (giây)</th></tr></thead><tbody><tr><td>Linear Regression</td><td><code>solver=normal_equation, learning_rate=0.01</code></td><td>0,61</td></tr><tr><td>Decision Tree</td><td><code>max_depth=5, min_samples_leaf=10</code></td><td>17,51</td></tr><tr><td>Random Forest</td><td><code>n_estimators=15, max_depth=6, min_samples_leaf=10</code></td><td>67,78</td></tr><tr><td>Gradient Boosting</td><td><code>n_estimators=15, learning_rate=0.1, max_depth=3, min_samples_leaf=5</code></td><td>235,84</td></tr><tr><td>Two-Stage Hurdle</td><td><code>classifier_max_depth=5, regressor_max_depth=6, min_samples_leaf=10</code></td><td>21,35</td></tr></tbody></table></div><p>Random Forest ban đầu dùng 15 cây, khác với cấu hình tốt nhất trong grid. Chưa có số đo RAM trong report của lần chạy này.</p>
+</section>
+<section id="sec-10">
+<h2>10. Kết quả trên tập Test</h2>
+<p>Bảng dưới lấy từ <code>results/metrics/model_comparison.csv</code>, gồm chín mô hình/baseline ban đầu và một ứng viên sau tuning. Tất cả được đánh giá trên cùng 293.717 mẫu Test. <code>Tuned Model</code> ở đây là Decision Tree đã nêu ở mục 8.</p><div class="table-wrap"><table><caption>Bảng 10.1. Kết quả Test; tên mô hình giữ theo CSV</caption><thead><tr><th>Mô hình</th><th>RMSE (BRL)</th><th>MAE (BRL)</th><th>R²</th><th>WAPE</th><th>Điểm phạt/mẫu</th><th>Fit time (s)</th></tr></thead><tbody><tr><td>Two-Stage Hurdle</td><td>49,2314</td><td>8,4426</td><td>0,1148</td><td>1,9730</td><td>44,7952</td><td>21,35</td></tr><tr><td>Tuned Model</td><td>50,4106</td><td>4,2989</td><td>0,0719</td><td>1,0046</td><td>40,6158</td><td>0,00</td></tr><tr><td>Decision Tree</td><td>51,1403</td><td>4,3274</td><td>0,0449</td><td>1,0113</td><td>41,2640</td><td>17,51</td></tr><tr><td>Gradient Boosting</td><td>52,0406</td><td>4,4176</td><td>0,0109</td><td>1,0323</td><td>42,4902</td><td>235,84</td></tr><tr><td>Random Forest</td><td>52,2047</td><td>4,4322</td><td>0,0047</td><td>1,0357</td><td>42,6916</td><td>67,78</td></tr><tr><td>Revenue Mean Baseline</td><td>52,4622</td><td>11,8955</td><td>-0,0052</td><td>2,7798</td><td>56,3489</td><td>0,00</td></tr><tr><td>Mean Baseline</td><td>52,4835</td><td>4,5026</td><td>-0,0060</td><td>1,0522</td><td>43,1895</td><td>0,00</td></tr><tr><td>Zero Baseline</td><td>52,5022</td><td>4,2792</td><td>-0,0067</td><td>1,0000</td><td>42,7919</td><td>0,00</td></tr><tr><td>Previous Week Baseline</td><td>75,3892</td><td>9,0765</td><td>-1,0757</td><td>2,1211</td><td>42,4533</td><td>0,00</td></tr><tr><td>Linear Regression</td><td>5.511,6709</td><td>44,3768</td><td>-11.093,4570</td><td>10,3704</td><td>120,7011</td><td>0,61</td></tr></tbody></table></div><p class="source">Fit time bằng 0 của Tuned Model là giá trị được code điền khi lập bảng; không có nghĩa tuning không tốn thời gian. Thời gian tổng của bước tuning nằm ở mục 9. Các baseline cũng được ghi thời gian bằng 0 trong bảng.</p>
+<p>Hurdle có RMSE thấp nhất trong bảng (49,2314 BRL), nhưng MAE 8,4426 BRL cao hơn Zero Baseline (4,2792 BRL). Hai chỉ số phản ánh hai cách tính sai số khác nhau; kết quả này chưa chứng minh Hurdle phát hiện tốt các tuần có doanh thu đột biến. Bài lab chưa báo cáo precision/recall cho nhiệm vụ đó.</p>
+<p>Tuned Model có điểm phạt thấp nhất, 40,6158 trên mỗi mẫu, so với 44,7952 của Hurdle. Đây là so sánh theo trọng số giả định 10/2, chưa phải bằng chứng tiết kiệm chi phí kho. Mô hình được lưu vẫn là Hurdle theo tiêu chí Validation RMSE đã dùng.</p>
+<p><b>Về độ quan trọng của đặc trưng (Feature Importance):</b> Mô hình Hurdle gồm hai cây quyết định tự viết từ đầu (from-scratch). Phiên bản hiện tại chưa có hàm ghép mức độ quan trọng giữa cây phân loại và cây hồi quy, nên báo cáo JSON chưa xuất ra danh sách này. Nếu nhìn qua mô hình cây đơn (Tuned Decision Tree), các biến trễ gần nhất (<code>last_week_sales</code>, <code>sales_mean_4_weeks</code>) và <code>price</code> là những biến được cây dùng nhiều nhất để chia nhánh.</p>
+<figure><img src="../../results/figures/model_comparison.png" alt="Hình 10.1. So sánh các chỉ số đánh giá trên Test."><figcaption>Hình 10.1. So sánh các chỉ số đánh giá trên Test.</figcaption></figure><figure><img src="../../results/figures/actual_vs_predicted.png" alt="Hình 10.2. Doanh thu thực tế và dự báo; mỗi mô hình hiển thị 2.000 mẫu lấy ngẫu nhiên với seed 42. Nhãn “10% Test Set” có sẵn trong ảnh chỉ tỷ lệ tuần mục tiêu; Test thực tế gồm 10/98 tuần và 24,51% số dòng."><figcaption>Hình 10.2. Doanh thu thực tế và dự báo; mỗi mô hình hiển thị 2.000 mẫu lấy ngẫu nhiên với seed 42. Nhãn “10% Test Set” có sẵn trong ảnh chỉ tỷ lệ tuần mục tiêu; Test thực tế gồm 10/98 tuần và 24,51% số dòng.</figcaption></figure><figure><img src="../../results/figures/residuals_plot.png" alt="Hình 10.3. Phân bố và độ lớn phần dư; dùng để quan sát các sai số còn lại."><figcaption>Hình 10.3. Phân bố và độ lớn phần dư; dùng để quan sát các sai số còn lại.</figcaption></figure>
+</section>
+<section id="sec-11">
+<h2>11. Phân tích các mẫu dự báo sai</h2>
+<p>Năm dòng dưới có sai số tuyệt đối lớn nhất trong <code>worst_predictions.csv</code>, được tính cho mô hình đã chọn. Sample Index là vị trí mẫu trong tập đánh giá, không phải mã đơn hàng.</p><div class="table-wrap"><table><caption>Bảng 11.1. Năm mẫu sai số lớn nhất</caption><thead><tr><th>Hạng</th><th>Sample Index</th><th>Thực tế (BRL)</th><th>Dự báo (BRL)</th><th>Sai số tuyệt đối (BRL)</th><th>Sai số tương đối</th></tr></thead><tbody><tr><td>1</td><td>227704</td><td>8.251,00</td><td>328,47</td><td>7.922,53</td><td>96.0%</td></tr><tr><td>2</td><td>86202</td><td>7.160,00</td><td>16,64</td><td>7.143,36</td><td>99.8%</td></tr><tr><td>3</td><td>106746</td><td>6.645,70</td><td>130,14</td><td>6.515,56</td><td>98.0%</td></tr><tr><td>4</td><td>166054</td><td>4.059,00</td><td>16,64</td><td>4.042,36</td><td>99.6%</td></tr><tr><td>5</td><td>222379</td><td>4.620,00</td><td>909,84</td><td>3.710,16</td><td>80.3%</td></tr></tbody></table></div><p>Cả năm mẫu đều bị dự báo thấp hơn thực tế. Ví dụ, mẫu 227704 có doanh thu 8.251,00 BRL nhưng dự báo chỉ 328,47 BRL. Các mẫu này cho thấy mô hình còn bỏ sót một phần doanh thu lớn, dù RMSE tổng thể thấp hơn baseline.</p>
+<p>Bảng sai số không đủ để xác định nguyên nhân là mua sỉ, khuyến mãi hay hết hàng. Dữ liệu đang dùng không có nhật ký chiến dịch và tồn kho để kiểm chứng các giả thuyết này. Bước phân tích tiếp theo nên ghép mẫu sai số với sản phẩm, tuần và chuỗi doanh thu trước đó.</p>
+</section>
+<section id="sec-12">
+<h2>12. Lưu mô hình và ứng dụng minh họa</h2>
+<p><code>best_sales_model.pkl</code> lưu một dictionary gồm model tuần, pipeline đã fit, model cold-start nếu có, cùng metadata. <code>SalesPredictor</code> là lớp dùng các thành phần này; bản thân file pickle không phải một đối tượng SalesPredictor.</p>
+<p><code>app.py</code> dùng Streamlit để minh họa năm chức năng theo thứ tự: một sản phẩm; nhiều sản phẩm từ CSV; mô phỏng giảm giá; bảy ngày sau lần bán đầu; mô phỏng marketing.</p>
+<h3>12.1. Proxy bảy ngày từ lần bán đầu</h3>
+<p>Nhánh này dự báo tổng doanh thu trong bảy ngày tính từ giao dịch đầu tiên, <b>bao gồm giao dịch đầu đã biết</b>. Giá đầu vào là giá giao dịch đó. Đây chưa phải đánh giá dự báo trước ngày niêm yết và không bao gồm sản phẩm chưa bán được hàng.</p>
+<p>Manifest ghi 23.428 sản phẩm Train và 8.110 sản phẩm Test, với mốc chia 24/04/2018. Có 483 mẫu Train bị loại vì cửa sổ nhãn vượt mốc chia. Chỉ giữ sản phẩm có đủ bảy ngày quan sát.</p><div class="table-wrap"><table><caption>Bảng 12.1. Kết quả proxy từ cold_start_evaluation.csv</caption><thead><tr><th>Mô hình</th><th>MAE (BRL)</th><th>RMSE (BRL)</th><th>R²</th><th>Số mẫu Test</th></tr></thead><tbody><tr><td>CategoryMedianColdStartBaseline</td><td>126,6543</td><td>313,9562</td><td>0,0022</td><td>8.110</td></tr><tr><td>SingleUnitPriceBaseline</td><td>23,0145</td><td>120,9134</td><td>0,8520</td><td>8.110</td></tr><tr><td>ColdStartProductRegressor</td><td>39,7939</td><td>135,4682</td><td>0,8142</td><td>8.110</td></tr></tbody></table></div><p>Baseline dự báo bằng giá một đơn vị có RMSE 120,9134 BRL, thấp hơn cây cold-start (135,4682 BRL). Trong Test, 85,47% sản phẩm chỉ bán một đơn vị trong cửa sổ bảy ngày; với những mẫu đó, target bằng giá giao dịch đầu đã biết. Vì vậy, không thể dùng kết quả này để kết luận cây dự báo tốt cho sản phẩm chưa từng bán.</p>
+<p>Cây cold-start được lưu là ứng viên có cấu hình định trước, không được chọn bằng Test. Metadata sản phẩm và trạng thái delivered là snapshot hồi cứu; khả năng sẵn có tại thời điểm dự báo vẫn là giả định.</p>
+<h3>12.2. Mô phỏng marketing và giảm giá</h3>
+<p>Dữ liệu train không có lịch sử chiến dịch quảng cáo để học tác động marketing. Nhánh cơ sở không ước lượng doanh thu tăng thêm hoặc ROI. Nhánh uplift dùng hàm phản hồi logarit với hệ số giả định, chỉ để quan sát kết quả khi thay đổi tham số. Các chỉ số trả về từ mô phỏng không phải hiệu quả chiến dịch đo được.</p>
+<p>Ví dụ giảm giá tính doanh thu bằng giá sau giảm nhân số lượng giả định và tính số lượng cần bán để giữ doanh thu tham chiếu. Số lượng là đầu vào của kịch bản, chưa được mô hình ước lượng từ phản ứng của khách hàng với giá.</p>
+<p><b>Một số lưu ý thực tế khi đọc ứng dụng demo:</b></p>
+<ul>
+  <li><b>Về sản phẩm mới (Cold-start):</b> Đây là bài toán tính doanh thu 7 ngày kể từ lần bán đầu tiên (đã biết giá và ngày bán đầu), chưa phải dự báo cho sản phẩm hoàn toàn mới khi chưa lên sàn. Trong tập Test, có tới 85,47% sản phẩm chỉ bán đúng 1 món trong 7 ngày đó. Vì vậy, cách đoán đơn giản bằng giá của 1 sản phẩm (<code>SingleUnitPriceBaseline</code>, RMSE 120,91 BRL) cho kết quả tốt hơn cây quyết định (135,47 BRL).</li>
+  <li><b>Về mô phỏng tiếp thị (Marketing):</b> Dữ liệu Olist không có thông tin chi phí quảng cáo. Tab này chỉ là bảng tính thử nghiệm giả định (cho hệ số co giãn quảng cáo bằng 0,15) để người dùng xem doanh thu thay đổi ra sao khi tăng ngân sách, không phải mô hình AI học từ số liệu quảng cáo thật.</li>
+</ul>
+</section>
+<section id="sec-13">
+<h2>13. Kiểm thử và cách chạy lại</h2>
+<p>Thư mục <code>tests/</code> có các kiểm thử về mô hình, tiền xử lý, chia thời gian, cold-start, lưu/tải và xuất report. Lần cập nhật tài liệu này đối chiếu mã nguồn cùng artifacts đã lưu; không chạy lại toàn bộ bộ test hay huấn luyện. Vì vậy, báo cáo không gán kết quả “passed” hoặc thời gian chạy cho bộ test hiện tại.</p>
+<h3>Các lệnh chạy từ thư mục gốc dự án</h3>
+<pre><code># Chạy các kiểm thử
+.venv/Scripts/python.exe -m pytest tests/
+
+# Chạy pipeline, dùng cache nếu còn hợp lệ
+.venv/Scripts/python.exe main.py
+
+# Xử lý lại từ dữ liệu nguồn rồi chạy pipeline
+.venv/Scripts/python.exe main.py --force-reprocess
+
+# Chạy nhanh để kiểm tra luồng; không dùng để tái lập số liệu full ở trên
+.venv/Scripts/python.exe main.py --fast-mode --skip-eda --skip-tuning
+
+# Mở ứng dụng minh họa
+.venv/Scripts/python.exe -m streamlit run app.py</code></pre>
+<p>Cần có môi trường và dữ liệu nguồn của dự án trước khi chạy. Pipeline cập nhật CSV, JSON, biểu đồ, model và phần kết quả trong README. Report HTML này là tài liệu tĩnh, cần được đối chiếu lại sau lần chạy mới.</p>
+</section>
+<section id="sec-14">
+<h2>14. Hạn chế và hướng cải thiện</h2>
+<p>Kết quả hiện tại giúp so sánh các cách làm trong phạm vi bài lab. Những điểm còn hạn chế gồm:</p><ul>
+<li><b>Dữ liệu hồi cứu:</b> trạng thái delivered và metadata sản phẩm chưa có lịch sử đầy đủ để xác minh tại từng thời điểm dự báo. Ảnh hưởng của hạn chế này lên metrics chưa được đo.</li>
+<li><b>Tuần không bán:</b> chưa phân biệt được không có nhu cầu, hết hàng hay sản phẩm ngừng bán. Bảng tuần chỉ bắt đầu khi sản phẩm đã có giao dịch.</li>
+<li><b>Sai số doanh thu lớn:</b> các mẫu ở mục 11 vẫn bị dự báo thấp. Có thể phân tích thêm theo nhóm doanh thu và lịch sử sản phẩm để tìm hướng cải thiện.</li>
+<li><b>Phạm vi đánh giá:</b> kết quả dùng một cách chia thời gian; chưa có khoảng tin cậy hoặc đánh giá trên nhiều giai đoạn. RMSE thấp nhất trong bảng không có nghĩa mô hình phù hợp cho mọi mục tiêu.</li>
+<li><b>Cold-start và marketing:</b> proxy bắt đầu từ giao dịch đã biết; marketing và giảm giá dùng giả định. Cần dữ liệu phù hợp trước khi đánh giá dự báo trước bán hoặc tác động của chiến dịch.</li>
+<li><b>Ứng dụng minh họa:</b> Streamlit phục vụ chạy thử cục bộ. Nếu mở rộng bài lab, nên ưu tiên kiểm tra dữ liệu đầu vào và chất lượng dự báo trên các giai đoạn mới trước.</li></ul>
+</section>
+<section id="sec-15">
+<h2>15. Các tệp dùng để đối chiếu</h2>
+<p>Các tệp dưới đây là nguồn đối chiếu cho nội dung và số liệu trong báo cáo.</p><div class="table-wrap"><table><caption>Bảng 15.1. Mã nguồn và kết quả đã lưu</caption><thead><tr><th>Đường dẫn</th><th>Nội dung</th></tr></thead><tbody><tr><td><a href="../../main.py"><code>main.py</code></a></td><td>Điều phối pipeline; hỗ trợ bốn cờ CLI nêu ở mục 13.</td></tr><tr><td><a href="../../src/config.py"><code>src/config.py</code></a></td><td>Đường dẫn, đặc trưng và cấu hình.</td></tr><tr><td><a href="../../src/data/builder.py"><code>src/data/builder.py</code></a></td><td>Tạo bảng tuần và dữ liệu proxy.</td></tr><tr><td><a href="../../src/data/preprocessing.py"><code>src/data/preprocessing.py</code></a></td><td>Pipeline tiền xử lý.</td></tr><tr><td><a href="../../src/models/linear.py"><code>src/models/linear.py</code></a></td><td>Linear Regression.</td></tr><tr><td><a href="../../src/models/tree.py"><code>src/models/tree.py</code></a></td><td>Decision Tree.</td></tr><tr><td><a href="../../src/models/ensemble.py"><code>src/models/ensemble.py</code></a></td><td>Random Forest và Gradient Boosting.</td></tr><tr><td><a href="../../src/models/hurdle.py"><code>src/models/hurdle.py</code></a></td><td>Two-Stage Hurdle.</td></tr><tr><td><a href="../../src/evaluation/metrics.py"><code>src/evaluation/metrics.py</code></a></td><td>Công thức các chỉ số đánh giá.</td></tr><tr><td><a href="../../results/metrics/pipeline_run_report.json"><code>results/metrics/pipeline_run_report.json</code></a></td><td>Snapshot trước, trong và sau train; thời gian và cấu hình.</td></tr><tr><td><a href="../../results/metrics/validation_comparison.csv"><code>results/metrics/validation_comparison.csv</code></a></td><td>Điểm Validation và mô hình được chọn.</td></tr><tr><td><a href="../../results/metrics/model_comparison.csv"><code>results/metrics/model_comparison.csv</code></a></td><td>Kết quả Test.</td></tr><tr><td><a href="../../results/metrics/tuning_history.csv"><code>results/metrics/tuning_history.csv</code></a></td><td>18 cấu hình đã thử.</td></tr><tr><td><a href="../../results/metrics/worst_predictions.csv"><code>results/metrics/worst_predictions.csv</code></a></td><td>20 mẫu có sai số lớn; không xác nhận nguyên nhân sai số.</td></tr><tr><td><a href="../../results/metrics/cold_start_manifest.json"><code>results/metrics/cold_start_manifest.json</code></a></td><td>Mốc chia và giới hạn của proxy.</td></tr><tr><td><a href="../../results/metrics/cold_start_evaluation.csv"><code>results/metrics/cold_start_evaluation.csv</code></a></td><td>So sánh cây cold-start với baseline.</td></tr><tr><td><a href="../../tests/"><code>tests/</code></a></td><td>Các kiểm thử của dự án.</td></tr><tr><td><a href="../../app.py"><code>app.py</code></a></td><td>Ứng dụng Streamlit minh họa.</td></tr></tbody></table></div><footer><p>Báo cáo bài lab Học máy — cập nhật ngày 11/11/2026 theo snapshot kết thúc lúc 22:49:49. Số liệu được làm tròn khi trình bày; các giới hạn đánh giá được ghi ở mục 14.</p></footer>
+</section>
+</div></body>
+</html>

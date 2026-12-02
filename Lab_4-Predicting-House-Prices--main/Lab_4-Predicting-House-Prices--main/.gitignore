@@ -1,0 +1,89 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# C/C++ build artifacts (nếu có)
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environments (Môi trường ảo)
+venv/
+.venv/
+.venv_lab/
+notebooks/artifacts/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# IDEs & Code Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# Hệ điều hành (OS generated files)
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# Logs & profiling
+*.log
+logs/
+
+# Dữ liệu (Bỏ qua file dữ liệu lớn, chỉ giữ lại .gitkeep để duy trì cấu trúc thư mục)
+
+data/processed/*
+!data/processed/.gitkeep
+
+# Models & Trọng số huấn luyện (file nhị phân lớn)
+*.joblib
+*.pkl
+*.pickle
+results/saved_models/*
+!results/saved_models/.gitkeep
+
+# Kết quả chạy thực nghiệm (figures, metrics sinh ra khi train)
+results/figures/*
+!results/figures/.gitkeep
+results/metrics/*
+!results/metrics/.gitkeep
+
+# Tài liệu và báo cáo cá nhân (Docs, PDF, Word, Notebook gốc lớn)
+docs/*
+!docs/design.md
+!docs/algorithims/
+!docs/Practice exercise 4.pdf
+!docs/reports
+!docs/description
+
+# Testing temporary files & cache
+.pytest_cache/
+tmp/
+
+# Isolated CLI experiments and the atomic latest-success pointer
+runs/
+results/latest_run.json
+.test_artifacts/

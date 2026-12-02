@@ -1,0 +1,49 @@
+# Môi trường ảo Python
+.venv/
+env/
+venv/
+ENV/
+
+# Bytecode và cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Jupyter Notebook Checkpoints
+.ipynb_checkpoints/
+
+# IDE và Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Dữ liệu đã xử lý & Kết quả (giữ lại cấu trúc thư mục nhờ .gitkeep)
+data/processed/*
+!data/processed/.gitkeep
+results/figures/*
+!results/figures/.gitkeep
+results/metrics/*
+!results/metrics/.gitkeep
+results/saved_models/*
+!results/saved_models/.gitkeep
+notebooks/results/processed/*
+!notebooks/results/processed/.gitkeep
+notebooks/results/figures/*
+!notebooks/results/figures/.gitkeep
+notebooks/results/metrics/*
+!notebooks/results/metrics/.gitkeep
+notebooks/results/saved_models/*
+!notebooks/results/saved_models/.gitkeep
+docs/*
+!docs/Practice Exercise 3.pdf
+!docs/description_working_with_AI/
+!docs/Algrothirms/
+!docs/reports/
+scripts/*
+.github/*
