@@ -11,12 +11,12 @@ Quy trình chung ở các bài: khám phá dữ liệu (EDA) → tiền xử lý
 Lưu ý: Số liệu trong bảng dưới đây lấy từ README của từng bài Lab, thuộc phạm vi dữ liệu học tập, không phải đánh giá trên hệ thống thực tế. Chi tiết và điều kiện chạy xem trong README của từng bài.
 
 🎯 2. Tổng Hợp 5 Bài Lab
-Lab	Bài toán	Dữ liệu	Phương pháp chính	Kết quả nổi bật
-Lab 1 – Spam Classifier	Phân loại email Spam / Ham	Spam Mails Dataset (Kaggle), 5.171 mẫu	Logistic Regression, Linear SVM, Complement Naive Bayes, Voting Ensemble tự cài đặt bằng NumPy/SciPy	Linear SVM: Accuracy 96,52%, Recall 95,21%, F1 94,24%, ROC-AUC 99,46% (Test, 489 mẫu)
-Lab 2 – Sales Predictor	Dự báo doanh thu tuần kế tiếp cho từng sản phẩm (chuỗi thời gian)	Olist Brazilian E-Commerce (Kaggle), ~1,2 triệu dòng sản phẩm–tuần	Linear Regression, Decision Tree, Random Forest, Gradient Boosting, Two-Stage Hurdle (tự cài đặt bằng NumPy)	Two-Stage Hurdle: RMSE 49,23 BRL, R² 0,1148 trên Test, nhỉnh hơn baseline trung bình (RMSE 52,48)
-Lab 3.1 – Customer Clustering	Phân cụm khách hàng bán lẻ (học không giám sát)	marketing_campaign.csv, 2.236 khách hàng sau làm sạch	K-Means, K-Medoids, Hierarchical (Ward), DBSCAN	K-Means K=2: Silhouette 0,4119 (Train), 0,4453 (Holdout Test)
-Lab 3.2 – K-Means Image Segmentation	Phân đoạn ảnh và lượng tử hóa màu	Ảnh image-liquid.jpg (3264×3264)	K-Means tự cài đặt, so sánh với scikit-learn, OpenCV, MiniBatchKMeans	Elbow chọn K=5, Silhouette 0,4249 (RGB) / 0,4552 (CIE LAB), tái tạo 10.653.696 pixel
-Lab 4 – Predicting House Prices	Dự đoán giá trị nhà trung vị (hồi quy)	California Housing 1990, 20.640 dòng	MLP (PyTorch) so với Linear Regression, Decision Tree, Random Forest (scikit-learn)	Random Forest: RMSE 47.929,97 USD, R² 0,8255; MLP: RMSE 51.403,48 USD, R² 0,7993 (Test)
+    Lab	Bài toán	Dữ liệu	Phương pháp chính	Kết quả nổi bật
+  - Lab 1 – Spam Classifier	Phân loại email Spam / Ham	Spam Mails Dataset (Kaggle), 5.171 mẫu	Logistic Regression, Linear SVM, Complement Naive Bayes, Voting Ensemble tự cài đặt bằng NumPy/SciPy	Linear SVM: Accuracy 96,52%, Recall 95,21%, F1 94,24%, ROC-AUC 99,46% (Test, 489 mẫu)
+  - Lab 2 – Sales Predictor	Dự báo doanh thu tuần kế tiếp cho từng sản phẩm (chuỗi thời gian)	Olist Brazilian E-Commerce (Kaggle), ~1,2 triệu dòng sản phẩm–tuần	Linear Regression, Decision Tree, Random Forest, Gradient Boosting, Two-Stage Hurdle (tự cài đặt bằng NumPy)	Two-Stage Hurdle: RMSE 49,23 BRL, R² 0,1148 trên Test, nhỉnh hơn baseline trung bình (RMSE 52,48)
+   - Lab 3.1 – Customer Clustering	Phân cụm khách hàng bán lẻ (học không giám sát)	marketing_campaign.csv, 2.236 khách hàng sau làm sạch	K-Means, K-Medoids, Hierarchical (Ward), DBSCAN	K-Means K=2: Silhouette 0,4119 (Train), 0,4453 (Holdout Test)
+    - Lab 3.2 – K-Means Image Segmentation	Phân đoạn ảnh và lượng tử hóa màu	Ảnh image-liquid.jpg (3264×3264)	K-Means tự cài đặt, so sánh với scikit-learn, OpenCV, MiniBatchKMeans	Elbow chọn K=5, Silhouette 0,4249 (RGB) / 0,4552 (CIE LAB), tái tạo 10.653.696 pixel
+    - Lab 4 – Predicting House Prices	Dự đoán giá trị nhà trung vị (hồi quy)	California Housing 1990, 20.640 dòng	MLP (PyTorch) so với Linear Regression, Decision Tree, Random Forest (scikit-learn)	Random Forest: RMSE 47.929,97 USD, R² 0,8255; MLP: RMSE 51.403,48 USD, R² 0,7993 (Test)
 
 
 🔬 3. Chi Tiết Các Bài Lab
